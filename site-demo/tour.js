@@ -173,17 +173,19 @@
   const STEP_IDS = ["lead", "verify", "strike", "buzz", "today"];
   const STATE_KEYS = ["bobpulse.feeds", "bobpulse.tracked"];
   const h = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  // The page has <base href="web/">, so resolve demo links against the page itself.
+  const here = (path) => new URL(path, location.origin + location.pathname).href;
   const link = (text, href, external) => { const a = h("a", null, text); a.href = href; if (external) { a.target = "_blank"; a.rel = "noopener"; } return a; };
 
   const pane = h("div", "demo-pane"); pane.id = "demo-pane"; pane.popover = "auto";
   pane.setAttribute("role", "dialog"); pane.setAttribute("aria-label", UI.tour);
   const top = h("div", "demo-top");
-  const langLink = link(UI.other, `?lang=${lang === "zh" ? "en" : "zh"}`); langLink.lang = lang === "zh" ? "en" : "zh";
+  const langLink = link(UI.other, here(`?lang=${lang === "zh" ? "en" : "zh"}`)); langLink.lang = lang === "zh" ? "en" : "zh";
   const reset = h("button", null, UI.reset); reset.type = "button";
   reset.addEventListener("click", () => { try { STATE_KEYS.forEach(k => sessionStorage.removeItem(k)); } catch {} location.reload(); });
   const close = h("button", "demo-x", "×"); close.type = "button"; close.setAttribute("aria-label", UI.close);
   close.addEventListener("click", () => pane.hidePopover());
-  top.append(link(UI.back, "https://zhaoqingtan.de/projects/bobpulse/"), h("span", "demo-gap"), langLink, reset, close);
+  top.append(link(UI.back, "https://zhaoqingtan.de/#projects"), h("span", "demo-gap"), langLink, reset, close);
 
   const ol = h("ol", "demo-steps");
   UI.steps.forEach((label, i) => {
@@ -200,7 +202,7 @@
   const flow = h("ol", "demo-flow");
   for (const [name, sub] of UI.flow) { const li = h("li", null, name); li.append(h("small", null, sub)); flow.append(li); }
   const links = h("p", "demo-links");
-  links.append(link(UI.run, "web/trace.html", true), link(UI.deck, "web/deck.html", true), link(UI.code, "https://github.com/T-64/bobpulse", true));
+  links.append(link(UI.run, here("web/trace.html"), true), link(UI.deck, here("web/deck.html"), true), link(UI.code, "https://github.com/T-64/bobpulse", true));
   pane.append(top, h("p", "demo-label", UI.try), ol, h("p", "demo-hint", UI.orJust), h("p", "demo-label", UI.how), flow,
     h("p", "demo-hint", UI.note), links);
 
