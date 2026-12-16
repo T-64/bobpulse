@@ -177,7 +177,7 @@
   const here = (path) => new URL(path, location.origin + location.pathname).href;
   const link = (text, href, external) => { const a = h("a", null, text); a.href = href; if (external) { a.target = "_blank"; a.rel = "noopener"; } return a; };
 
-  const pane = h("div", "demo-pane"); pane.id = "demo-pane"; pane.popover = "auto";
+  const pane = h("div", "demo-pane"); pane.id = "demo-pane"; pane.popover = "auto"; pane.dataset.keepPanel = "";
   pane.setAttribute("role", "dialog"); pane.setAttribute("aria-label", UI.tour);
   const top = h("div", "demo-top");
   const langLink = link(UI.other, here(`?lang=${lang === "zh" ? "en" : "zh"}`)); langLink.lang = lang === "zh" ? "en" : "zh";
@@ -206,7 +206,7 @@
   pane.append(top, h("p", "demo-label", UI.try), ol, h("p", "demo-hint", UI.orJust), h("p", "demo-label", UI.how), flow,
     h("p", "demo-hint", UI.note), links);
 
-  const fab = h("button", "demo-fab", UI.tour); fab.type = "button";
+  const fab = h("button", "demo-fab", UI.tour); fab.type = "button"; fab.dataset.keepPanel = "";
   fab.setAttribute("popovertarget", "demo-pane");
   document.body.append(fab, pane);
 

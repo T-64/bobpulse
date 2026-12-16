@@ -148,7 +148,7 @@
   if (top && top.derived?.state && top.derived.state !== "steady") {
     const d = top.derived, L = $("#lead");
     const h = el("h1"), hb = el("button", null, top.name);
-    hb.type = "button"; hb.addEventListener("click", () => open(top.id, hb)); h.append(hb);
+    hb.type = "button"; hb.dataset.opens = ""; hb.addEventListener("click", () => open(top.id, hb)); h.append(hb);
     const m = el("div", "m"), big = el("div");
     big.append(el("div", "big", mom(d.momentum)), el("small", null, COPY.momentum));
     const right = el("div"); right.append(stateTag(d), el("br"), el("br"), resDots(d));
@@ -219,7 +219,7 @@
       const vt = verdictTag(e); if (vt) mo.append(vt);
       const rc = el("td"); rc.append(resDots(d));
       tr.append(n, st, mo, rc, ...srcs.map(s => srcCell(e, s)));
-      tr.addEventListener("click", () => open(e.id, nb));
+      tr.dataset.opens = ""; tr.addEventListener("click", () => open(e.id, nb));
       tb.append(tr); rows.push(tr);
     }
     t.append(tb);
@@ -426,6 +426,13 @@
   document.addEventListener("keydown", ev => {
     if (ev.key === "Escape" && panel.matches(":popover-open")) panel.hidePopover();
   });
+  // A click outside the panel closes it, except on something that opens an entity (that swaps
+  // the content instead) or on UI that drives the panel itself ([data-keep-panel]).
+  document.addEventListener("click", ev => {
+    if (!panel.matches(":popover-open") || panel.contains(ev.target)) return;
+    if (ev.target.closest("[data-opens], [data-keep-panel]")) return;
+    panel.hidePopover();
+  });
 
   // ---------- New today (not scored) ----------
   function todayItem(i) {
@@ -435,7 +442,7 @@
     const ids = (i.matched || []).filter(id => byId[id]);
     if (ids.length) {
       for (const id of ids) {
-        const b = el("button", "etag", byId[id].name); b.type = "button";
+        const b = el("button", "etag", byId[id].name); b.type = "button"; b.dataset.opens = "";
         b.addEventListener("click", () => open(id, b));
         tags.append(b);
       }
