@@ -1,0 +1,55 @@
+/* Website demo only: the Tour button and panel over the full-screen dashboard. Uses the app's own tokens (web/style.css). */
+.demo-fab {
+  position: fixed;
+  z-index: 50;
+  left: max(var(--sp-05), env(safe-area-inset-left));
+  bottom: max(var(--sp-05), env(safe-area-inset-bottom));
+  min-block-size: 44px;
+  padding: 0 var(--sp-05);
+  border: 1px solid var(--text-primary);
+  background: var(--text-primary);
+  color: var(--background);
+  font: 500 var(--t-body-s) var(--sans);
+  cursor: pointer;
+}
+.demo-fab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.demo-pane {
+  position: fixed;
+  inset: auto auto calc(max(var(--sp-05), env(safe-area-inset-bottom)) + 44px + var(--sp-03)) max(var(--sp-05), env(safe-area-inset-left));
+  margin: 0;
+  width: 20rem;
+  max-height: calc(100dvh - 44px - 3 * var(--sp-05));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-05);
+  border: 1px solid var(--text-primary);
+  background: var(--layer);
+  color: var(--text-primary);
+  font: 400 var(--t-body-s)/1.45 var(--sans);
+}
+.demo-pane a { color: var(--text-primary); }
+.demo-pane button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.demo-top { display: flex; align-items: center; gap: var(--sp-04); margin-bottom: var(--sp-04); }
+.demo-top a, .demo-top button { min-block-size: 44px; display: inline-flex; align-items: center; color: var(--text-secondary); }
+.demo-gap { flex: 1; }
+.demo-x { font-size: var(--t-h3) !important; min-inline-size: 32px; justify-content: flex-end; }
+.demo-label { margin: var(--sp-04) 0 var(--sp-02); font: 500 var(--t-label) var(--sans); color: var(--text-helper); }
+.demo-hint { margin: var(--sp-02) 0 0; font-size: var(--t-label); color: var(--text-helper); }
+.demo-steps, .demo-flow { list-style: none; margin: 0; padding: 0; }
+.demo-steps button { display: flex; align-items: center; gap: var(--sp-04); width: 100%; min-block-size: 44px; text-align: start; }
+.demo-steps button:hover, .demo-steps button[aria-current] { color: var(--interactive); }
+.demo-n { display: inline-grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; border: 1px solid currentColor; font: 400 var(--t-label) var(--mono); }
+.demo-flow li { padding: var(--sp-02) 0 var(--sp-02) var(--sp-05); border-left: 1px solid var(--border-strong); }
+.demo-flow small { display: block; color: var(--text-helper); font-size: var(--t-label); }
+.demo-links { display: flex; flex-wrap: wrap; gap: 0 var(--sp-05); margin: var(--sp-03) 0 0; }
+.demo-links a { min-block-size: 44px; display: inline-flex; align-items: center; }
+
+@media (max-width: 40rem) {
+  .demo-pane { inset: auto 0 0 0; width: 100%; max-height: 85dvh; border-width: 1px 0 0; padding-bottom: max(var(--sp-05), env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-pane { transition: opacity .15s, display .15s allow-discrete, overlay .15s allow-discrete; }
+  .demo-pane:not(:popover-open) { opacity: 0; }
+  @starting-style { .demo-pane:popover-open { opacity: 0; } }
+}

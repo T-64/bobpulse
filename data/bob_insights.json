@@ -1,0 +1,103 @@
+{
+  "brief": "Browser/computer-use agents led today with the strongest GitHub spike (+52%, building state), driven by new MCP-based and Rust-native tools that let any agent control a desktop or browser. MCP maintained its buzz with a 40% HN uptick and three substantive posts including a \"Three Eras of MCP\" retrospective. CrewAI continued building momentum with new memory integrations and a fresh v1.15.51 release.",
+  "entities": {
+    "browser-agent": {
+      "verdict": "confirmed",
+      "summary": "On 2026-12-09, three new computer-use tools launched on GitHub — openuse (MCP-based cross-agent computer control), computah (Rust-native background accessibility driver), and lm-agent (multi-cursor computer use for LM Studio) — driving a 52% spike in browser/computer-use repos above baseline.",
+      "evidence_checked": [
+        {
+          "url": "https://arxiv.org/abs/2612.14354v1",
+          "relevant": true,
+          "note": "Benchmarks agents on computer-use tasks in 5 environments"
+        },
+        {
+          "url": "https://github.com/mylesndavid/openuse",
+          "relevant": true,
+          "note": "MCP server for computer use across any agent, Mac"
+        },
+        {
+          "url": "https://github.com/kaanarici/computah",
+          "relevant": true,
+          "note": "Native Rust computer-use driver, cross-platform, MCP"
+        },
+        {
+          "url": "https://github.com/Leekk11/lm-agent",
+          "relevant": true,
+          "note": "Local AI agent with multi-cursor computer use"
+        },
+        {
+          "url": "https://pypi.org/project/browser-use/",
+          "relevant": true,
+          "note": "Official browser-use 1.0.12, stealth browser for agents"
+        }
+      ]
+    },
+    "crewai": {
+      "verdict": "confirmed",
+      "summary": "On 2026-12-09, CrewAI GitHub activity rose 36% above baseline with new integrations such as crewai-mind (MIND long-term memory backend), while the crewai package hit v1.15.51 (released Dec 8, 2026) with daily dev builds indicating active release momentum.",
+      "evidence_checked": [
+        {
+          "url": "https://github.com/vigneswaran-svm/AI-Agents",
+          "relevant": false,
+          "note": "Empty repository, no content"
+        },
+        {
+          "url": "https://github.com/vigneswaran-svm/crewai_tutorial",
+          "relevant": false,
+          "note": "Single-commit stub with only a README title"
+        },
+        {
+          "url": "https://github.com/theastraway/crewai-mind",
+          "relevant": true,
+          "note": "Real CrewAI memory integration with MIND knowledge graph"
+        },
+        {
+          "url": "https://pypi.org/project/crewai/",
+          "relevant": true,
+          "note": "crewai 1.15.51 released Dec 8, active daily dev builds"
+        }
+      ]
+    },
+    "mcp": {
+      "verdict": "confirmed",
+      "summary": "On 2026-12-09, MCP HN stories rose 40% above baseline with three substantive posts — an Entity MCP server, a LinkedIn MCP server, and a \"Three Eras of MCP\" retrospective — while two AI-engineering tutorial hubs with MCP topics and the official mcp 2.3.0 SDK confirmed continued ecosystem growth.",
+      "evidence_checked": [
+        {
+          "url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+          "relevant": true,
+          "note": "Tutorial hub with MCP topics, MCP examples section"
+        },
+        {
+          "url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+          "relevant": false,
+          "note": "Near-identical clone of AI-Engineering-Lab; looks auto-generated"
+        },
+        {
+          "url": "https://github.com/SpaceZephyr/awesome-design-for-agents",
+          "relevant": true,
+          "note": "Design tools repo with SpaceDesign MCP server integration"
+        },
+        {
+          "url": "https://pypi.org/project/mcp/",
+          "relevant": true,
+          "note": "Official MCP Python SDK 2.3.0, Model Context Protocol"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50822726",
+          "relevant": true,
+          "note": "Show HN: Entity MCP server for AI agents, schema and RLS"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50822345",
+          "relevant": true,
+          "note": "Show HN: LinkedIn MCP server, 190 actions in three tools"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50818197",
+          "relevant": true,
+          "note": "Article analyzing three historical eras of MCP adoption"
+        }
+      ]
+    }
+  }
+}

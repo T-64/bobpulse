@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobPulse — Bob trace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #ffffff; --layer: #f4f4f4; --text: #161616; --muted: #525252; --faint: #8d8d8d;
+    --line: #e0e0e0; --blue: #0f62fe; --red: #da1e28;
+    --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { overflow-x: clip; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+           display: flex; align-items: center; gap: 24px; padding: 14px 32px; }
+  header h1 { font-size: 16px; font-weight: 600; }
+  header h1 b { color: var(--blue); font-weight: 600; }
+  .stats { display: flex; gap: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .stats b { color: var(--text); font-weight: 500; }
+  header .grow { flex: 1; }
+  button { font: 500 13px var(--sans); background: var(--blue); color: #fff; border: 0; min-height: 40px; padding: 0 20px; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; }
+  .col { padding: 24px 32px; }
+  .col + .col { border-left: 1px solid var(--line); background: var(--layer); min-height: calc(100vh - 69px); }
+  h2 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--faint); margin-bottom: 16px; }
+
+  details.prompt { margin-bottom: 20px; border: 1px solid var(--line); }
+  details.prompt summary { cursor: pointer; padding: 10px 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  details.prompt pre { padding: 0 14px 14px; font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; color: var(--muted); max-height: 320px; overflow: auto; }
+
+  ol.steps { list-style: none; padding: 0; }
+  .step { display: grid; grid-template-columns: 52px 110px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .step.future { opacity: .18; }
+  .step.now { background: #edf5ff; }
+  .step .t { font-family: var(--mono); font-size: 12px; color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
+  .step .k { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .step.fetch .k { color: var(--blue); }
+  .step.robots .k, .step.wait .k { color: var(--muted); }
+  .step.err .k { color: var(--red); }
+  .step .c { min-width: 0; overflow-wrap: anywhere; }
+  .step .c a { color: var(--text); }
+  .step .c .ex { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 4px; max-height: 3.2em; overflow: hidden; }
+  .step.think .c { color: var(--muted); white-space: pre-wrap; }
+  .todos { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .todos .done { color: var(--faint); text-decoration: line-through; }
+  .todos .doing { color: var(--blue); }
+
+  .brief { font-size: 15px; line-height: 1.55; margin-bottom: 28px; }
+  .ent { margin-bottom: 26px; }
+  .ent h3 { font-size: 15px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+  .ent h3 span { font-family: var(--mono); font-size: 12px; color: var(--blue); font-weight: 500; }
+  .ent p { color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
+  .ev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2px 12px; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .ev a { color: var(--text); overflow-wrap: anywhere; }
+  .ev.no a { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--red); }
+  .ev .note { color: var(--muted); }
+  .ev .flip { grid-column: 1 / -1; font-family: var(--mono); font-size: 11.5px; color: var(--red); }
+
+  @media (max-width: 900px) {
+    header { flex-wrap: wrap; padding: 12px 16px; }
+    main { grid-template-columns: 1fr; }
+    .col { padding: 16px; }
+    .col + .col { border-left: 0; border-top: 1px solid var(--line); }
+    .step { grid-template-columns: 44px 84px minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: no-preference) { .step { transition: opacity .2s; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>IBM Bob · <b>headless trace</b></h1>
+  <div class="stats" id="stats"></div>
+  <div class="grow"></div>
+  <button class="ghost" id="all">Show all</button>
+  <button id="play">Replay</button>
+</header>
+<main>
+  <section class="col">
+    <details class="prompt"><summary id="cmd"></summary><pre id="prompt"></pre></details>
+    <ol class="steps" id="steps"></ol>
+  </section>
+  <section class="col">
+    <h2>OUTPUT · data/bob_insights.json</h2>
+    <div id="out"></div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const host = u => { try { const x = new URL(u); return x.host.replace("www.", "") + x.pathname.replace(/\/$/, "") + x.search; } catch { return u; } };
+
+Promise.all([
+  fetch("../data/bob_trace.json", { cache: "no-cache" }).then(r => r.json()),
+  fetch("../data/bob_insights.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([T, dash]) => {
+  $("#stats").innerHTML =
+    `<span>task <b>${T.task_id.slice(0, 8)}</b></span><span><b>${T.duration_s}</b> s</span>` +
+    `<span><b>${T.tool_calls}</b> tool calls</span><span><b>${T.steps.filter(s => s.kind === "web_fetch" && !s.robots).length}</b> pages read</span>`;
+  $("#cmd").textContent = `$ bob run --trust --max-turns 60 --format stream-json "$(cat prompts/bob_insights.md)"`;
+  $("#prompt").textContent = T.prompt;
+
+  const row = s => {
+    let cls = "", k = s.kind, c = "";
+    if (s.kind === "web_fetch") {
+      cls = s.robots ? "robots" : "fetch"; k = s.robots ? "robots.txt" : "open page";
+      c = `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url))}</a>` +
+          (s.robots ? "" : `<span class="ex">${esc(s.excerpt.replace(/\s+/g, " "))}</span>`);
+    } else if (s.kind === "update_todo_list") {
+      k = "plan";
+      c = `<div class="todos">${s.todos.map(t => {
+        const st = t.startsWith("[x]") ? "done" : t.startsWith("[-]") ? "doing" : "";
+        return `<div class="${st}">${esc(t.replace(/^\[.\]\s*/, ""))}</div>`; }).join("")}</div>`;
+    } else if (s.kind === "execute_command") {
+      cls = "wait"; k = "crawl delay"; c = `<code>${esc(s.command)}</code>`;
+    } else if (s.kind === "read_file") { k = "read"; c = `<code>${esc(s.path)}</code>`; }
+    else if (s.kind === "write_file") { k = "write"; c = `<code>${esc(s.path)}</code>`; }
+    else if (s.kind === "think") { cls = "think"; k = "reasoning"; c = esc(s.text); }
+    else if (s.kind === "error") { cls = "err"; k = "limit"; c = esc(s.text); }
+    return `<li class="step ${cls}" data-t="${s.t}"><span class="t">${s.t.toFixed(0)}s</span><span class="k">${k}</span><span class="c">${c}</span></li>`;
+  };
+  $("#steps").innerHTML = T.steps.map(row).join("");
+
+  // Output, with run-to-run flips against the run shown on the dashboard
+  const prev = {};
+  for (const [id, v] of Object.entries(dash?.entities || {}))
+    for (const e of v.evidence_checked || []) prev[id + e.url] = e.relevant;
+  const o = T.output;
+  $("#out").innerHTML = `<p class="brief">${esc(o.brief)}</p>` +
+    Object.entries(o.entities).map(([id, v]) => {
+      const ok = v.evidence_checked.filter(e => e.relevant).length;
+      return `<div class="ent"><h3>${esc(id)}<span>${esc(v.verdict)} · ${ok}/${v.evidence_checked.length}</span></h3><p>${esc(v.summary)}</p>` +
+        v.evidence_checked.map(e => {
+          const was = prev[id + e.url];
+          const flip = was !== undefined && was !== e.relevant
+            ? `<span class="flip">Dashboard run: ${was ? "kept" : "struck"} · this run: ${e.relevant ? "kept" : "struck"}</span>` : "";
+          return `<div class="ev ${e.relevant ? "" : "no"}"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))}</a><span class="note">${esc(e.note)}</span>${flip}</div>`;
+        }).join("") + `</div>`;
+    }).join("");
+
+  // Replay: 10× real time
+  const items = [...document.querySelectorAll(".step")];
+  let timer = null;
+  const showAll = () => { clearInterval(timer); timer = null; items.forEach(li => li.classList.remove("future", "now")); $("#play").textContent = "Replay"; };
+  $("#all").onclick = showAll;
+  $("#play").onclick = () => {
+    if (timer) return showAll();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let clock = 0; $("#play").textContent = "Stop";
+    timer = setInterval(() => {
+      clock += reduce ? 5 : 1;
+      let cur = null;
+      items.forEach(li => { const past = +li.dataset.t <= clock; li.classList.toggle("future", !past); li.classList.remove("now"); if (past) cur = li; });
+      if (cur) { cur.classList.add("now"); cur.scrollIntoView({ block: "nearest" }); }
+      if (clock > T.duration_s) showAll();
+    }, 100);
+  };
+  // Deck control: ?autoplay, or postMessage({trace: "play" | "all"}) from the same origin.
+  if (new URLSearchParams(location.search).has("autoplay")) $("#play").click();
+  addEventListener("message", ev => {
+    if (ev.origin !== location.origin) return;
+    if (ev.data?.trace === "play") { showAll(); $("#play").click(); }
+    if (ev.data?.trace === "all") showAll();
+  });
+
+  // Inside the deck: hand slide keys back to the deck even when this frame has focus.
+  if (window.parent !== window) addEventListener("keydown", ev => {
+    if (/^(Arrow(Right|Left)|Page(Up|Down)|[1-8fFnNsS])$/.test(ev.key) && !ev.metaKey && !ev.ctrlKey && !ev.target.closest?.("input, textarea")) {
+      ev.preventDefault(); parent.postMessage({ deckKey: ev.key }, location.origin);
+    }
+  });
+});
+</script>
+</body>
+</html>

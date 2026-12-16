@@ -1,0 +1,652 @@
+{
+  "summary": {
+    "endpoints": 63,
+    "ok": 54,
+    "records": 3475,
+    "with_text": 2138,
+    "categories": 11,
+    "in_radar": 12,
+    "tested_on": "2026-12-10"
+  },
+  "endpoints": [
+    {
+      "category": "Vendor blogs",
+      "name": "Qwen RSS",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "http": 200,
+      "records": 44,
+      "with_text": 44,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "aws.amazon.com/blogs/machine-learning/feed/",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "http": 200,
+      "records": 20,
+      "with_text": 20,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "blog.google/technology/ai/rss/",
+      "url": "https://blog.google/technology/ai/rss/",
+      "http": 200,
+      "records": 20,
+      "with_text": 20,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "blog.langchain.com/rss.xml",
+      "url": "https://blog.langchain.com/rss.xml",
+      "http": 200,
+      "records": 100,
+      "with_text": 98,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "deepmind.google/blog/rss.xml",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "http": 200,
+      "records": 100,
+      "with_text": 64,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "developer.nvidia.com/blog/feed/",
+      "url": "https://developer.nvidia.com/blog/feed/",
+      "http": 200,
+      "records": 100,
+      "with_text": 100,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "developers.googleblog.com/feeds/posts/default",
+      "url": "https://developers.googleblog.com/feeds/posts/default",
+      "http": 200,
+      "records": 20,
+      "with_text": 20,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "huggingface.co/blog/feed.xml",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "http": 200,
+      "records": 933,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "mistral.ai/rss.xml",
+      "url": "https://mistral.ai/rss.xml",
+      "http": 200,
+      "records": 99,
+      "with_text": 36,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "newsroom.ibm.com/announcements?pagetemplate=rss",
+      "url": "https://newsroom.ibm.com/announcements?pagetemplate=rss",
+      "http": 200,
+      "records": 5,
+      "with_text": 4,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "openai.com/news/rss.xml",
+      "url": "https://openai.com/news/rss.xml",
+      "http": 200,
+      "records": 1453,
+      "with_text": 1345,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "research.ibm.com/rss",
+      "url": "https://research.ibm.com/rss",
+      "http": 200,
+      "records": 20,
+      "with_text": 19,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Vendor blogs",
+      "name": "www.microsoft.com/en-us/research/feed/",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Official releases",
+      "name": "github.com/QwenLM/Qwen-Agent/releases.atom",
+      "url": "https://github.com/QwenLM/Qwen-Agent/releases.atom",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Official releases",
+      "name": "github.com/a2aproject/A2A/releases.atom",
+      "url": "https://github.com/a2aproject/A2A/releases.atom",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Official releases",
+      "name": "github.com/anthropics/anthropic-sdk-python/releases.atom",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases.atom",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Official releases",
+      "name": "github.com/anthropics/claude-code/releases.atom",
+      "url": "https://github.com/anthropics/claude-code/releases.atom",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Official releases",
+      "name": "github.com/bytedance/UI-TARS-desktop/releases.atom",
+      "url": "https://github.com/bytedance/UI-TARS-desktop/releases.atom",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Official releases",
+      "name": "github.com/modelcontextprotocol/python-sdk/releases.atom",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases.atom",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF ByteDance-Seed",
+      "url": "https://huggingface.co/api/models?author=ByteDance-Seed&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF MiniMaxAI",
+      "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF Qwen",
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF deepseek-ai",
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF google",
+      "url": "https://huggingface.co/api/models?author=google&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF ibm-granite",
+      "url": "https://huggingface.co/api/models?author=ibm-granite&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF meta-llama",
+      "url": "https://huggingface.co/api/models?author=meta-llama&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF microsoft",
+      "url": "https://huggingface.co/api/models?author=microsoft&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF mistralai",
+      "url": "https://huggingface.co/api/models?author=mistralai&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF model search",
+      "url": "https://huggingface.co/api/models?search=agent&sort=downloads&limit=30&full=true&cardData=true",
+      "http": 200,
+      "records": 30,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF moonshotai",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Models",
+      "name": "HF zai-org",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=lastModified&limit=10&full=true&cardData=true",
+      "http": 200,
+      "records": 10,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Research",
+      "name": "HF papers",
+      "url": "https://huggingface.co/api/daily_papers",
+      "http": 200,
+      "records": 50,
+      "with_text": 50,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Research",
+      "name": "OpenAlex search",
+      "url": "https://api.openalex.org/works?search=agentic+AI&per-page=25",
+      "http": 200,
+      "records": 25,
+      "with_text": 20,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Research",
+      "name": "arXiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.MA+OR+cat%3Acs.SE%29+AND+%28all%3Aagentic+OR+all%3A%22LLM+agent%22+OR+all%3A%22model+context+protocol%22%29&sortBy=submittedDate&sortOrder=descending&max_results=20",
+      "http": 200,
+      "records": 20,
+      "with_text": 20,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Repositories",
+      "name": "GitHub ai-agents",
+      "url": "https://api.github.com/search/repositories?q=topic%3Aai-agents+pushed%3A%3E2026-11-25&sort=stars&per_page=30",
+      "http": 200,
+      "records": 30,
+      "with_text": 30,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Repositories",
+      "name": "GitHub mcp",
+      "url": "https://api.github.com/search/repositories?q=topic%3Amcp+pushed%3A%3E2026-11-25&sort=stars&per_page=30",
+      "http": 200,
+      "records": 30,
+      "with_text": 30,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Package downloads",
+      "name": "PyPI autogen-agentchat",
+      "url": "https://pypistats.org/api/packages/autogen-agentchat/recent",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Package downloads",
+      "name": "PyPI crewai",
+      "url": "https://pypistats.org/api/packages/crewai/recent",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Package downloads",
+      "name": "PyPI langgraph",
+      "url": "https://pypistats.org/api/packages/langgraph/recent",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Package downloads",
+      "name": "PyPI mcp",
+      "url": "https://pypistats.org/api/packages/mcp/recent",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Package downloads",
+      "name": "PyPI openai-agents",
+      "url": "https://pypistats.org/api/packages/openai-agents/recent",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Package downloads",
+      "name": "PyPI smolagents",
+      "url": "https://pypistats.org/api/packages/smolagents/recent",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Package downloads",
+      "name": "npm ai",
+      "url": "https://api.npmjs.org/downloads/point/last-week/ai",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Package downloads",
+      "name": "npm @langchain/core",
+      "url": "https://api.npmjs.org/downloads/point/last-week/@langchain/core",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Package downloads",
+      "name": "npm @modelcontextprotocol/sdk",
+      "url": "https://api.npmjs.org/downloads/point/last-week/@modelcontextprotocol/sdk",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Package downloads",
+      "name": "npm @openai/agents",
+      "url": "https://api.npmjs.org/downloads/point/last-week/@openai/agents",
+      "http": 200,
+      "records": 1,
+      "with_text": 1,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "MCP Registry",
+      "name": "MCP v0.1",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=50",
+      "http": 200,
+      "records": 50,
+      "with_text": 50,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "MCP Registry",
+      "name": "MCP v0",
+      "url": "https://registry.modelcontextprotocol.io/v0/servers?limit=5&search=github",
+      "http": 200,
+      "records": 5,
+      "with_text": 5,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Community",
+      "name": "HN agentic AI",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=agentic+AI&tags=story&hitsPerPage=20",
+      "http": 200,
+      "records": 20,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Community",
+      "name": "HN coding agent",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=coding+agent&tags=story&hitsPerPage=20",
+      "http": 200,
+      "records": 20,
+      "with_text": 3,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Community",
+      "name": "HN model context protocol",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=model+context+protocol&tags=story&hitsPerPage=20",
+      "http": 200,
+      "records": 20,
+      "with_text": 10,
+      "status": "ok",
+      "in_radar": true
+    },
+    {
+      "category": "Community",
+      "name": "SO llm-agent",
+      "url": "https://stackoverflow.com/feeds/tag/llm-agent",
+      "http": 404,
+      "records": 0,
+      "with_text": 0,
+      "status": "failed",
+      "in_radar": false,
+      "reason": "feed URL not found"
+    },
+    {
+      "category": "Community",
+      "name": "SO mcp",
+      "url": "https://stackoverflow.com/feeds/tag/mcp",
+      "http": 404,
+      "records": 0,
+      "with_text": 0,
+      "status": "failed",
+      "in_radar": false,
+      "reason": "feed URL not found"
+    },
+    {
+      "category": "Community",
+      "name": "stackoverflow.com/feeds/tag/langchain",
+      "url": "https://stackoverflow.com/feeds/tag/langchain",
+      "http": 200,
+      "records": 30,
+      "with_text": 30,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Media",
+      "name": "GDELT",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22agentic+AI%22&mode=artlist&maxrecords=10&format=json",
+      "http": 429,
+      "records": 0,
+      "with_text": 0,
+      "status": "failed",
+      "in_radar": false,
+      "reason": "rate limited"
+    },
+    {
+      "category": "Media",
+      "name": "GDELT retry",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22agentic%20AI%22&mode=artlist&maxrecords=30&format=json",
+      "http": 429,
+      "records": 0,
+      "with_text": 0,
+      "status": "failed",
+      "in_radar": false,
+      "reason": "rate limited"
+    },
+    {
+      "category": "Media",
+      "name": "t3n.de/tag/ki/feed/",
+      "url": "https://t3n.de/tag/ki/feed/",
+      "http": 404,
+      "records": 0,
+      "with_text": 0,
+      "status": "failed",
+      "in_radar": false,
+      "reason": "feed URL not found"
+    },
+    {
+      "category": "Media",
+      "name": "the-decoder.com/feed/",
+      "url": "https://the-decoder.com/feed/",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "excluded",
+      "in_radar": false,
+      "reason": "robots.txt disallows */feed/"
+    },
+    {
+      "category": "Media",
+      "name": "the-decoder.de/feed/",
+      "url": "https://the-decoder.de/feed/",
+      "http": 200,
+      "records": 10,
+      "with_text": 10,
+      "status": "excluded",
+      "in_radar": false,
+      "reason": "robots.txt disallows */feed/"
+    },
+    {
+      "category": "Media",
+      "name": "www.heise.de/thema/KI.rss",
+      "url": "https://www.heise.de/thema/KI.rss",
+      "http": 404,
+      "records": 0,
+      "with_text": 0,
+      "status": "failed",
+      "in_radar": false,
+      "reason": "feed URL not found"
+    },
+    {
+      "category": "Security advisories",
+      "name": "NVD",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=LangChain&resultsPerPage=30",
+      "http": 200,
+      "records": 30,
+      "with_text": 30,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Security advisories",
+      "name": "OSV",
+      "url": "https://api.osv.dev/v1/querybatch",
+      "http": 200,
+      "records": 11,
+      "with_text": 0,
+      "status": "ok",
+      "in_radar": false
+    },
+    {
+      "category": "Patents",
+      "name": "EPO",
+      "url": "https://ops.epo.org/3.2/rest-services/published-data/search?q=ti%3D%22agentic+AI%22",
+      "http": 403,
+      "records": 0,
+      "with_text": 0,
+      "status": "failed",
+      "in_radar": false,
+      "reason": "registration required"
+    }
+  ]
+}

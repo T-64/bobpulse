@@ -1,0 +1,103 @@
+{
+  "brief": "Browser/computer-use agents are the strongest substantive signal this week, with GitHub repo creation spiking to a 7-day high on 2026-12-09 as developers shipped new cross-agent computer-use platforms (openuse, lm-agent, ODYSSEY). CrewAI also saw elevated GitHub activity driven by ecosystem extensions including a persistent memory integration. MCP continued to generate buzz with new Show HN posts for domain-specific servers (Entity MCP, LinkedIn MCP), though its arxiv signal dropped sharply — the hype layer is ahead of new research.",
+  "entities": {
+    "browser-agent": {
+      "verdict": "confirmed",
+      "summary": "GitHub new-repo count spiked to a 7-day high of 60 (z=3.29) on 2026-12-09, driven by new computer-use agent projects spanning MCP-based cross-agent Mac control (openuse), a local LM Studio agent with multi-cursor computer use (lm-agent), and a Windows GUI agent platform (ODYSSEY).",
+      "evidence_checked": [
+        {
+          "url": "https://arxiv.org/abs/2612.14354v1",
+          "relevant": true,
+          "note": "Benchmarks agents in computer-use and GUI task environments"
+        },
+        {
+          "url": "https://github.com/mylesndavid/openuse",
+          "relevant": true,
+          "note": "MCP-based computer-use tool for any agent on Mac"
+        },
+        {
+          "url": "https://github.com/Leekk11/lm-agent",
+          "relevant": true,
+          "note": "Local AI agent with multi-cursor computer use feature"
+        },
+        {
+          "url": "https://github.com/darmintoharton1-droid/ODYSSEY",
+          "relevant": true,
+          "note": "Windows GUI Computer Use agent desktop platform"
+        },
+        {
+          "url": "https://pypi.org/project/browser-use/",
+          "relevant": true,
+          "note": "Official browser-use 1.0.12 package, stealth browser for agents"
+        }
+      ]
+    },
+    "crewai": {
+      "verdict": "confirmed",
+      "summary": "GitHub new-repo count rose to 44 (z=2.04) on 2026-12-09, with new projects actively extending CrewAI — notably crewai-mind, which adds persistent MIND knowledge-graph memory and agent tools to CrewAI crews.",
+      "evidence_checked": [
+        {
+          "url": "https://github.com/vigneswaran-svm/AI-Agents",
+          "relevant": false,
+          "note": "Empty repository, no content"
+        },
+        {
+          "url": "https://github.com/vigneswaran-svm/crewai_tutorial",
+          "relevant": true,
+          "note": "Named CrewAI tutorial repo, minimal stub content"
+        },
+        {
+          "url": "https://github.com/theastraway/crewai-mind",
+          "relevant": true,
+          "note": "Full CrewAI memory integration with MIND knowledge graph"
+        },
+        {
+          "url": "https://pypi.org/project/crewai/",
+          "relevant": true,
+          "note": "Official crewai 1.15.51 package, confirmed active release"
+        }
+      ]
+    },
+    "mcp": {
+      "verdict": "confirmed",
+      "summary": "On 2026-12-09, MCP buzz (hn z=1.14) was driven by new Show HN posts for domain-specific servers — Entity MCP with schema and RLS/FLS access control, and a LinkedIn MCP exposing 190 actions — plus an editorial article on the three eras of MCP adoption.",
+      "evidence_checked": [
+        {
+          "url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+          "relevant": false,
+          "note": "Link collection / content farm; MCP is one of many topics"
+        },
+        {
+          "url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+          "relevant": false,
+          "note": "Apparent duplicate content farm repo; same structure and paid download link"
+        },
+        {
+          "url": "https://github.com/SpaceZephyr/awesome-design-for-agents",
+          "relevant": true,
+          "note": "Ships an MCP server (SpaceDesign MCP) for design agents"
+        },
+        {
+          "url": "https://pypi.org/project/mcp/",
+          "relevant": true,
+          "note": "Official MCP Python SDK 2.3.0, stable production release"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50822726",
+          "relevant": true,
+          "note": "Show HN: Entity MCP with schema and RLS/FLS for AI agents"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50822345",
+          "relevant": true,
+          "note": "Show HN: LinkedIn MCP server exposing 190 actions via three tools"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50818197",
+          "relevant": true,
+          "note": "Editorial on the three eras of MCP protocol adoption"
+        }
+      ]
+    }
+  }
+}

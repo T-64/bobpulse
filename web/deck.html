@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobPulse — Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #ffffff; --layer: #f4f4f4; --text: #161616; --muted: #525252; --faint: #8d8d8d;
+    --line: #e0e0e0; --blue: #0f62fe; --red: #da1e28;
+    --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .card { position: fixed; inset: 0 0 4.5vh; display: none; flex-direction: column; justify-content: center; padding: 5vh 6vw 2vh; }
+  .card.on { display: flex; }
+  .kicker { font-family: var(--mono); font-size: max(12px, .95vw); color: var(--faint); margin-bottom: 2.6vh; }
+  h1 { font-size: 7vw; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  h2 { font-size: 2.9vw; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+  h2 b, h1 b { color: var(--blue); font-weight: 600; }
+  .lede { font-size: 2vw; color: var(--muted); margin-top: 3vh; max-width: 60vw; line-height: 1.35; }
+  .mono { font-family: var(--mono); }
+
+  /* 1 · opening */
+  .fence { margin-top: 7vh; display: grid; grid-template-columns: max-content max-content 1fr; gap: 2vh 2.2vw; align-items: baseline; font-size: 2.3vw; }
+  .fence .who, .fence .what { color: var(--muted); }
+  .fence .arrow { color: var(--faint); font-family: var(--mono); }
+  .fence .us { font-weight: 600; }
+  .fence .win { color: var(--blue); font-weight: 600; }
+
+  /* 2 · live demo, 5 · Bob: rail + embedded page */
+  .split { display: grid; grid-template-columns: 25vw minmax(0, 1fr); gap: 2.5vw; height: 100%; align-items: stretch; }
+  .rail { display: flex; flex-direction: column; justify-content: center; gap: .6vh; }
+  .rail h2 { margin-bottom: 2vh; font-size: 2.3vw; }
+  .stop { display: grid; grid-template-columns: 2.2vw 1fr; gap: .8vw; text-align: left; padding: 1vh .8vw 1vh 0; border-top: 1px solid var(--line); min-height: 44px; }
+  .stop .n { font-family: var(--mono); font-size: max(12px, .95vw); color: var(--faint); padding-top: .3vh; }
+  .stop .t { font-size: 1.35vw; font-weight: 600; }
+  .stop .d { font-size: 1.05vw; color: var(--muted); margin-top: .4vh; }
+  .stop.on { border-top: 3px solid var(--blue); padding-top: calc(1vh - 2px); }
+  .stop.on .n, .stop.on .t { color: var(--blue); }
+  .frame { border: 1px solid var(--line); background: var(--bg); min-height: 0; position: relative; overflow: hidden; }
+  .frame iframe { position: absolute; top: 0; left: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
+  .card.live { padding-top: 3vh; justify-content: stretch; }
+  .tagline { font-size: 1.2vw; color: var(--muted); margin-top: 3vh; line-height: 1.45; }
+  .tagline b { color: var(--text); }
+  .flip { margin-top: 2.4vh; border-left: 3px solid var(--red); padding: .6vh 0 .6vh 1vw; font-size: 1.1vw; color: var(--muted); line-height: 1.45; }
+  .flip b { color: var(--text); }
+
+
+  .track { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4vw; margin-top: 5vh; }
+  .track .h { font-family: var(--mono); font-size: max(12px, .9vw); color: var(--faint); margin-bottom: 1.6vh; }
+  .track .cat { display: grid; grid-template-columns: 11vw 1fr; gap: 1vw; padding: 1.4vh 0; border-top: 1px solid var(--line); font-size: 1.2vw; line-height: 1.45; color: var(--muted); }
+  .track .cat b { color: var(--text); font-weight: 600; }
+  .track .cat.mine b { color: var(--blue); }
+  .track .api { display: grid; grid-template-columns: 9vw 1fr max-content; gap: 1vw; align-items: baseline; padding: 1.6vh 0; border-top: 1px solid var(--line); font-size: 1.25vw; color: var(--muted); }
+  .track .api b { color: var(--text); font-weight: 600; }
+  .track .api em { font-style: normal; font-family: var(--mono); font-size: .9vw; color: var(--faint); }
+  .track .note { margin-top: 2vh; font-family: var(--mono); font-size: .9vw; color: var(--faint); }
+  .track .note code { color: var(--muted); }
+
+  /* 3 · architecture */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2vw; margin-top: 5vh; }
+  .step { border-top: 3px solid var(--line); padding-top: 2.2vh; }
+  .step.bob { border-top-color: var(--blue); }
+  .step .n { font-family: var(--mono); font-size: max(12px, .95vw); color: var(--faint); }
+  .step .t { font-size: 1.85vw; font-weight: 600; margin: 1.2vh 0 .8vh; }
+  .step.bob .t { color: var(--blue); }
+  .step .d { font-family: var(--mono); font-size: 1.05vw; color: var(--muted); line-height: 1.5; }
+  .out { margin-top: 4vh; font-family: var(--mono); font-size: 1.15vw; color: var(--muted); }
+  .out b { color: var(--text); font-weight: 500; }
+
+  .step .u { font-family: var(--mono); font-size: .82vw; color: var(--faint); margin-top: 1.4vh; padding-top: 1.2vh; border-top: 1px dashed var(--line); line-height: 1.55; }
+  .step .u code { color: var(--muted); }
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2vw; margin-top: 5vh; }
+  .cats div { font-size: .95vw; color: var(--muted); line-height: 1.5; }
+  .cats div b { display: block; color: var(--text); font-weight: 600; font-size: 1.1vw; margin-bottom: .4vh; }
+  .cats div.mine b { color: var(--blue); }
+  .sub { font-family: var(--mono); font-size: max(12px, .9vw); color: var(--faint); margin-top: 5vh; }
+  .fine { margin-top: 3vh; display: flex; flex-wrap: wrap; gap: .8vh 2.4vw; font-family: var(--mono); font-size: .88vw; color: var(--muted); }
+  .fine span b { color: var(--text); font-weight: 500; }
+
+  /* 4 · algorithm */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4vw; margin-top: 4vh; }
+  .three > div { border-top: 1px solid var(--line); padding-top: 2.4vh; }
+  .three .n { font-family: var(--mono); font-size: max(12px, .95vw); color: var(--faint); }
+  .three .t { font-size: 1.9vw; font-weight: 600; margin: 1vh 0 1.8vh; }
+  .three .f { font-family: var(--mono); font-size: 1.15vw; background: var(--layer); padding: 1.4vh 1vw; margin-bottom: 1.6vh; }
+  .three .d { font-size: 1.15vw; color: var(--muted); line-height: 1.5; }
+  .hx { display: grid; grid-template-columns: 1fr max-content max-content; gap: .5vh 1.2vw; margin-top: 1.8vh; font-family: var(--mono); font-size: .9vw; color: var(--muted); }
+  .hx .real { color: var(--blue); }
+  .quad { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 1.6vh; position: relative; }
+  .quad div { padding: 1.2vh .8vw; font-size: 1.05vw; border-top: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .quad div i { display: block; font-style: normal; font-family: var(--mono); font-size: .85vw; color: var(--faint); margin-top: .3vh; }
+  .quad .hot { color: var(--blue); font-weight: 600; }
+  .axis { font-family: var(--mono); font-size: .85vw; color: var(--faint); display: flex; justify-content: space-between; margin-bottom: .6vh; }
+  .bottom { margin-top: 4vh; font-size: 2.2vw; font-weight: 600; }
+  .bottom b { color: var(--blue); }
+
+  /* 6 · compliance */
+  .nums { display: grid; grid-template-columns: repeat(4, max-content); gap: 4vw; margin-top: 5vh; }
+  .nums b { display: block; font-size: 4.4vw; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .nums span { font-family: var(--mono); font-size: 1vw; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; margin-top: 6vh; }
+  .two > div { border-top: 1px solid var(--line); padding-top: 2.2vh; }
+  .two .t { font-size: 1.6vw; font-weight: 600; margin-bottom: 1.6vh; }
+  .rule { font-family: var(--mono); font-size: 1.05vw; color: var(--muted); line-height: 1.8; }
+  .rule s { text-decoration-color: var(--red); color: var(--faint); }
+  .rule em { font-style: normal; color: var(--red); }
+  .ext { font-size: 1.2vw; color: var(--muted); line-height: 1.8; }
+  .ext b { color: var(--text); font-weight: 600; }
+
+  /* 7 · contributions */
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; flex: 1; max-height: 64vh; margin-top: 4vh; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.2vh 2.4vw; }
+  .cell .label { font-family: var(--mono); font-size: max(12px, .95vw); color: var(--faint); margin-bottom: 1.4vh; }
+  .cell .head { font-size: 2.1vw; font-weight: 600; margin-bottom: 1.4vh; }
+  .cell.bob .head { color: var(--blue); }
+  .cell .body { font-size: 1.3vw; color: var(--muted); line-height: 1.5; }
+  .cell .body b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* chrome */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 4.5vh; display: flex; align-items: center; gap: 1.5vw; padding: 0 2vw; font-family: var(--mono); font-size: max(11px, .8vw); color: var(--faint); }
+  .bar .grow { flex: 1; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 22px; height: 3px; background: var(--line); }
+  .dots i.on { background: var(--text); }
+  .notes { position: fixed; left: 0; right: 0; bottom: 4.5vh; background: var(--text); color: #fff; font-size: 15px; line-height: 1.5; padding: 14px 2vw; display: none; max-height: 30vh; overflow: auto; }
+  body.shownotes .notes { display: block; }
+
+  /* presenter view */
+  body.presenter { overflow: auto; background: var(--text); color: #fff; }
+  .pv { padding: 28px 36px; display: grid; gap: 22px; }
+  .pv .top { display: flex; gap: 28px; align-items: baseline; font-family: var(--mono); font-size: 15px; color: #c6c6c6; }
+  .pv .top b { color: #fff; font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .pv .top .over { color: #ff8389; }
+  .pv h3 { font-size: 28px; font-weight: 600; }
+  .pv h3 small { font-family: var(--mono); font-size: 15px; color: #78a9ff; font-weight: 400; margin-left: 12px; }
+  .pv .say { font-size: 26px; line-height: 1.5; white-space: pre-wrap; }
+  .pv .say b { color: #78a9ff; font-weight: 600; }
+  .pv .next { font-family: var(--mono); font-size: 15px; color: #a8a8a8; border-top: 1px solid #393939; padding-top: 16px; }
+  .pv .keys { font-family: var(--mono); font-size: 13px; color: #8d8d8d; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Opening & fence -->
+<section class="card" data-title="Opening & fence" data-budget="30">
+  <div class="kicker">IBM × TWT Bobathon · Agentic AI</div>
+  <h1>BobPulse</h1>
+  <p class="lede">What is <b style="color:var(--text)">really</b> gaining momentum in your field today?</p>
+  <div class="fence">
+    <span class="who">GitHub Trending</span><span class="arrow">→</span><span class="what">size</span>
+    <span class="who">HN · newsletters</span><span class="arrow">→</span><span class="what">noise</span>
+    <span class="us">BobPulse</span><span class="arrow">→</span><span class="win">acceleration + verified evidence</span>
+  </div>
+</section>
+
+<!-- 2 · What we track -->
+<section class="card" data-title="What we track" data-budget="25">
+  <div class="kicker">What we track · yesterday (UTC) vs the 7 days before</div>
+  <h2><span data-k="entities">14</span> technologies. <b>4 official APIs.</b></h2>
+  <div class="track">
+    <div>
+      <div class="h">Entities · by category</div>
+      <div id="ent-list"></div>
+      <div class="note">Each entity = id + aliases, e.g. <code>mcp</code> → “model context protocol”, “MCP”</div>
+    </div>
+    <div>
+      <div class="h">Scored sources · what we count per day</div>
+      <div class="api"><b>arXiv</b><span>new papers naming it</span><em>substance · .25</em></div>
+      <div class="api"><b>GitHub</b><span>new repos created that day</span><em>substance · .30</em></div>
+      <div class="api"><b>PyPI</b><span>package downloads</span><em>substance · .25</em></div>
+      <div class="api"><b>Hacker News</b><span>stories with it in the title</span><em>hype · .20</em></div>
+      <div class="note">Official APIs only · no scraping · same query every day</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Live demo -->
+<section class="card live" data-title="Live demo" data-budget="100">
+  <div class="split">
+    <div class="rail">
+      <div class="kicker">Live · data day <span data-k="cur">2026-12-09</span></div>
+      <h2>Four stops</h2>
+      <button class="stop" data-step="1"><span class="n">01</span><span><span class="t">Browser agents</span><span class="d" style="display:block">GitHub <span data-k="ba-gh">+52%</span> vs own week</span></span></button>
+      <button class="stop" data-step="2"><span class="n">02</span><span><span class="t">MCP</span><span class="d" style="display:block">Talk <span data-k="mcp-hn">+40%</span> · papers ↓</span></span></button>
+      <button class="stop" data-step="3"><span class="n">03</span><span><span class="t">CrewAI</span><span class="d" style="display:block">Bob struck <span data-k="crew-x">2 of 4</span></span></span></button>
+      <button class="stop" data-step="4"><span class="n">04</span><span><span class="t">My field</span><span class="d" style="display:block">Agent Memory · your own feeds</span></span></button>
+    </div>
+    <div class="frame"><iframe id="dash" title="BobPulse dashboard" src="./"></iframe></div>
+  </div>
+</section>
+
+<!-- 4 · Architecture -->
+<section class="card" data-title="Architecture" data-budget="30">
+  <div class="kicker">How it works · one command a day</div>
+  <h2>Five steps. <b>One JSON.</b></h2>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><div class="t">Entities</div><div class="d"><span data-k="entities">14</span> techs · aliases<br><span data-k="boards">4</span> boards</div><div class="u"><code>make_latest.py</code><br>id + aliases<br>"MCP" → model context protocol</div></div>
+    <div class="step"><div class="n">02</div><div class="t">4 official APIs</div><div class="d">arXiv · GitHub<br>PyPI · HN · 8 days</div><div class="u">arXiv: 1 batch query<br>GitHub: repos created per day<br>PyPI: downloads · HN: titles</div></div>
+    <div class="step"><div class="n">03</div><div class="t">Formula</div><div class="d">self-baseline z<br>&lt;1 s · reproducible</div><div class="u"><code>scoring.py</code><br>today vs 7-day baseline<br>no network, no LLM</div></div>
+    <div class="step bob"><div class="n">04</div><div class="t">bob run</div><div class="d">opens evidence<br>verdict + reason</div><div class="u"><code>prompts/bob_insights.md</code><br>top 3–5 rising · open links<br><code>merge_bob.py</code> → JSON</div></div>
+    <div class="step"><div class="n">05</div><div class="t">Zero-calc UI</div><div class="d">static page<br>reads latest.json</div><div class="u"><code>web/</code> plain HTML/JS<br>no framework<br>no server logic</div></div>
+  </div>
+  <div class="sub">Categories · <span data-k="entities">14</span> technologies</div>
+  <div class="cats" id="cats">
+    <div><b>Protocols</b>MCP · A2A</div>
+    <div><b>Frameworks &amp; SDKs</b>LangGraph · CrewAI · OpenAI Agents SDK · Claude Agent SDK · Google ADK · smolagents · AutoGen · Pydantic AI</div>
+    <div><b>Capabilities</b>Browser / computer-use agents · Agent memory</div>
+    <div class="mine"><b>My field</b>Agent memory · Mem0 · Graphiti — defined by config</div>
+  </div>
+  <div class="out">signals → <b>derived</b> (algo <span data-k="algo">0.3</span>) → <b>insight</b> (Bob) → UI</div>
+</section>
+
+<!-- 5 · Algorithm -->
+<section class="card" data-title="Algorithm" data-budget="40">
+  <div class="kicker">Scoring · algo <span data-k="algo">0.3</span></div>
+  <h2>Three design choices</h2>
+  <div class="three">
+    <div><div class="n">01</div><div class="t">Self-baseline</div>
+      <div class="f">z = (today − mean₇) / sd₇</div>
+      <div class="d">Each tech vs its own week. Small projects can win.</div></div>
+    <div><div class="n">02</div><div class="t">Substance ⟂ Hype</div>
+      <div class="axis"><span>hype →</span><span>↑ substance</span></div>
+      <div class="quad">
+        <div class="hot">Substance up<i>browser agents</i></div><div class="hot">Broad rise<i>both up</i></div>
+        <div>Steady<i>langgraph</i></div><div class="hot">Discussion up<i>mcp</i></div>
+      </div>
+      <div class="d">Papers · code · downloads vs. HN, scored apart.</div></div>
+    <div><div class="n">03</div><div class="t">Convergence</div>
+      <div class="f">× (0.65 + 0.35·H)</div>
+      <div class="d"><b style="color:var(--text)">H = spread</b> (0–1): how many sources rise together. A discount, not a weight.</div>
+      <div class="hx"><span>1 source rising</span><span>H 0</span><span>× 0.65</span>
+        <span>all rising equally</span><span>H 1</span><span>× 1.00</span>
+        <span class="real">browser agents</span><span class="real">H <span data-k="ba-h">0.63</span></span><span class="real">× <span data-k="ba-f">0.87</span></span></div></div>
+  </div>
+  <div class="fine">
+    <span><b>Rising</b> = z ≥ 1</span>
+    <span><b>Low sample</b> (today + mean &lt; 3) → doesn't vote</span>
+    <span><b>Weights w</b> (fixed per source) GitHub .30 · arXiv .25 · PyPI .25 · HN .20</span>
+    <span><b>Momentum</b> = 100 · sigmoid(Σ w·z) · (0.65 + 0.35·H) · <b>50 = normal day</b></span>
+  </div>
+  <div class="bottom">The LLM <b>never</b> scores.</div>
+</section>
+
+<!-- 6 · IBM Bob -->
+<section class="card live" data-title="IBM Bob" data-budget="50">
+  <div class="split">
+    <div class="rail">
+      <div class="kicker">Use of IBM Bob</div>
+      <h2>Built with Bob.<br><b>Runs on Bob.</b></h2>
+      <button class="stop" data-step="0"><span class="n">01</span><span><span class="t">Built with Bob</span><span class="d" style="display:block">design advice · basic scaffolding</span></span></button>
+      <button class="stop" data-step="1"><span class="n">02</span><span><span class="t">Headless verifier</span><span class="d" style="display:block"><span data-k="tr-s">173</span> s · <span data-k="tr-c">34</span> tool calls · robots.txt first</span></span></button>
+      <div class="flip">Re-run flipped <b>2 borderline verdicts</b>.<br>So Bob writes reasons, <b>not scores</b>.</div>
+    </div>
+    <div class="frame"><iframe id="trace" title="Bob trace" src="trace.html"></iframe></div>
+  </div>
+</section>
+
+<!-- 7 · Compliance & extension -->
+<section class="card" data-title="Compliance & extension" data-budget="25">
+  <div class="kicker">Sources · tested <span data-k="tested">2026-12-10</span></div>
+  <h2>Official APIs only. <b>robots.txt audited.</b></h2>
+  <div class="nums">
+    <div><b data-k="endpoints">63</b><span>endpoints tested</span></div>
+    <div><b data-k="ok">54</b><span>usable</span></div>
+    <div><b data-k="records">3,475</b><span>records</span></div>
+    <div><b data-k="cats">11</b><span>categories</span></div>
+  </div>
+  <div class="two">
+    <div><div class="t">HTTP 200 ≠ allowed</div>
+      <div class="rule"><s>the-decoder.de/feed</s> · 200 OK<br>robots.txt <em>Disallow: */feed/</em> → excluded</div></div>
+    <div><div class="t">Beyond four sources</div>
+      <div class="ext"><b>New today</b> · official feeds, not scored<br><b>My field</b> · import your RSS<br><b>Track</b> a new name · scored from tomorrow</div></div>
+  </div>
+</section>
+
+<!-- 8 · Contributions -->
+<section class="card" data-title="Contributions" data-budget="20">
+  <h2>Contributions</h2>
+  <div class="grid4">
+    <div class="cell"><div class="label">Creativity</div><div class="head">Added value</div>
+      <div class="body">Self-baseline acceleration · Substance vs. hype · Multi-source convergence</div></div>
+    <div class="cell"><div class="label">Scope</div><div class="head">One-command pipeline</div>
+      <div class="body"><b>4</b> scored APIs · <b data-k="ok">54</b> usable endpoints · <b data-k="records">3,475</b> records · robots.txt audited</div></div>
+    <div class="cell bob"><div class="label">Use of IBM Bob</div><div class="head">Headless verifier</div>
+      <div class="body">Built with Bob · <span class="mono">bob run</span> checks evidence · never touches scores · every verdict auditable</div></div>
+    <div class="cell"><div class="label">Your field</div><div class="head">Custom boards</div>
+      <div class="body">“My field” boards by config · import your own feeds · track new names</div></div>
+  </div>
+</section>
+
+<div class="notes" id="notes" aria-live="polite"></div>
+<div class="bar"><span id="where"></span><span class="grow"></span><span>← → · F full screen · N presenter · S notes</span><div class="dots" id="dots"></div></div>
+
+<script>
+// Speaker notes: one entry per step. **bold** = say it with weight.
+const NOTES = [
+  ["In the next four minutes: how to see, every day, what is **really** gaining momentum in Agentic AI — out of thousands of new repos, papers and posts.\nGitHub Trending shows you **size** — big projects always win. Newsletters show you **noise**.\nBobPulse measures each technology's **acceleration against its own baseline**, and lets IBM Bob strike out fake evidence.\n**Statistics discover signals; Bob verifies them.**  (slogan 1/3)"],
+  ["Quick context on what we track.\nFourteen Agentic AI technologies in three categories — **protocols** like MCP, **frameworks and SDKs** like LangGraph and CrewAI, and **capabilities** like browser agents — plus **your own field**.\nFor each one we count, every day, through **four official APIs**: new **papers** on arXiv, new **repos** on GitHub, **downloads** on PyPI — that's substance — and **Hacker News** titles — that's hype.\nThen we compare yesterday with the seven days before."],
+  [
+    "This is the real dashboard, real data from yesterday. Four stops.",
+    "Headline: browser and computer-use agents. GitHub new repos **+52%** against their own seven-day average.\nEvery number links to evidence — Bob opened these pages: **5 of 5 confirmed**.",
+    "MCP is the opposite case. Hacker News discussion is **up 40%**, but papers are **down** — z minus 1.7.\nWe score substance and hype separately, so this is **'Discussion up'**, not momentum.\nAnd Bob struck this one: a near-identical **clone repo**.",
+    "CrewAI: GitHub **+36%**. But look at the evidence — (point at the strike-through) — Bob struck **two of four**: an empty repo and a stub.\n**The formula found the signal; Bob checked whether it's real.**  (slogan 2/3)",
+    "And it's your field, not ours. I build agent memory — so I have my own board.\n(paste github.com/getzep/graphiti/releases.atom → Import) Connected: **Graphiti 1.0 pre-release**, right here.\nNew names from official feeds can be **tracked** — scored from tomorrow.",
+  ],
+  ["Five steps, one command a day.\nFourteen technologies with aliases, in **three categories** — protocols, frameworks and SDKs, capabilities — plus **your own field**. Four official APIs over eight days. A formula in under a second — reproducible.\nThen **bob run** opens the evidence and writes a verdict with a reason.\nThe UI does **zero** calculation: it just reads one JSON file."],
+  ["Three design choices.\nOne — **self-baseline**: each technology against its own week, so a small project can beat a giant.\nTwo — **substance and hype are orthogonal**: papers, code and downloads on one axis, Hacker News on the other. That's how MCP shows up as 'Discussion up'.\nThree — **convergence**: H is the **spread** — how many sources rise together. One lonely spike keeps only 65% of its score; all sources rising together keep 100%. It's a **discount, not a weight**.\nRules are simple: a source counts as rising at z ≥ 1, and a source with too little data doesn't vote.\nAnd the key decision: **the LLM never scores.**"],
+  [
+    "Where did we use Bob? Twice.\nFirst, **we built with Bob**: during the hackathon Bob was our pair programmer — it gave us **design suggestions** along the way and wrote some of the **basic scaffolding**.",
+    "Second, **Bob runs inside the product**. (Replay plays) This is a real headless **bob run**: 173 seconds, 34 tool calls.\nIt plans, checks **robots.txt first**, opens sixteen evidence pages — and even waits thirty seconds for Hacker News' crawl-delay.\nOur real story: on a re-run, Bob **flipped two borderline verdicts**. That's exactly why **Bob never touches the score** — the formula is reproducible, Bob gives a reason a human can audit.",
+  ],
+  ["We only use official APIs. We tested **63 endpoints**, 54 usable, **3,475 records**.\nOne surprise: The Decoder returns **HTTP 200**, but its robots.txt says **Disallow feeds** — so we don't use it.\nAnd it extends: official feeds show **what shipped today** — not scored, because new things have no baseline yet. Import your own RSS, track a new name, it's scored from tomorrow."],
+  ["Added value: acceleration, substance versus hype, multi-source convergence.\nScope: a one-command pipeline on official APIs, robots.txt audited.\nIBM Bob: built with Bob, and Bob as a headless verifier that never touches the score.\nAnd it's **your** field.\n**Formula scores. Bob verifies.**  (slogan 3/3)\nHere are our contributions — happy to take your questions.  (stay on this slide)"],
+];
+
+// What each step does on screen.
+const ACTIONS = [
+  null,
+  null,
+  [
+    { bobpulse: { scroll: "top" } },
+    { bobpulse: { scroll: "top", open: "browser-agent" } },
+    { bobpulse: { tab: "protocols", scroll: "board", open: "mcp" } },
+    { bobpulse: { tab: "frameworks", scroll: "board", open: "crewai" } },
+    { bobpulse: { tab: "mine", scroll: "board" } },
+  ],
+  null, null,
+  [{ trace: "all" }, { trace: "play" }],
+  null, null,
+];
+
+const cards = [...document.querySelectorAll(".card")];
+const params = new URLSearchParams(location.search);
+const chan = "BroadcastChannel" in window ? new BroadcastChannel("bobpulse-deck") : null;
+const steps = i => NOTES[i].length;
+const md = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+if (params.has("presenter")) presenter(); else deck();
+
+function deck() {
+  const dots = document.getElementById("dots");
+  cards.forEach(() => dots.append(document.createElement("i")));
+  let i = 0, s = 0;
+  const t0 = Date.now();
+  // Embedded pages render at 1440 px wide, then scale to fit their box.
+  const fit = () => document.querySelectorAll(".frame iframe").forEach(f => {
+    const box = f.parentElement, k = box.clientWidth / 1440;
+    if (!box.clientWidth) return;
+    f.style.transform = `scale(${k})`; f.style.height = box.clientHeight / k + "px";
+  });
+  addEventListener("resize", fit);
+  const frames = { 2: document.getElementById("dash"), 5: document.getElementById("trace") };
+
+  function render() {
+    cards.forEach((c, k) => c.classList.toggle("on", k === i));
+    fit();
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+    cards[i].querySelectorAll(".stop").forEach(b => b.classList.toggle("on", +b.dataset.step === s));
+    document.getElementById("where").textContent = `${i + 1} / ${cards.length} · ${cards[i].dataset.title}`;
+    document.getElementById("notes").innerHTML = md(NOTES[i][s]);
+    const act = ACTIONS[i]?.[s];
+    if (act && frames[i]) frames[i].contentWindow.postMessage(act, location.origin);
+    chan?.postMessage({ i, s, t0 });
+    history.replaceState(null, "", `#${i + 1}.${s}`);
+  }
+  function next() { if (s < steps(i) - 1) s++; else if (i < cards.length - 1) { i++; s = 0; } render(); }
+  function prev() { if (s > 0) s--; else if (i > 0) { i--; s = steps(i) - 1; } render(); }
+  function key(k) {
+    if (["ArrowRight", "PageDown", " "].includes(k)) next();
+    else if (["ArrowLeft", "PageUp"].includes(k)) prev();
+    else if (k >= "1" && k <= "8") { i = +k - 1; s = 0; render(); }
+    else if (k.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+    else if (k.toLowerCase() === "n") open(location.pathname + "?presenter", "bobpulse-presenter", "width=900,height=700");
+    else if (k.toLowerCase() === "s") document.body.classList.toggle("shownotes");
+    else return false;
+    return true;
+  }
+  addEventListener("keydown", e => { if (!e.metaKey && !e.ctrlKey && key(e.key)) e.preventDefault(); });
+  addEventListener("message", e => { if (e.origin === location.origin && e.data?.deckKey) key(e.data.deckKey); });
+  document.querySelectorAll(".stop").forEach(b => b.addEventListener("click", () => { s = +b.dataset.step; render(); }));
+  chan && (chan.onmessage = e => { if (e.data?.hello) render(); if (e.data?.key) key(e.data.key); });
+
+  // Resume where we were (reload-safe), once embedded pages are ready.
+  const m = location.hash.match(/^#(\d)\.(\d)$/);
+  if (m) { i = Math.min(+m[1] - 1, cards.length - 1); s = Math.min(+m[2], steps(i) - 1); }
+  render();
+  Object.values(frames).forEach(f => f.addEventListener("load", () => render()));
+
+  // Live numbers so slides always match the dashboard.
+  const set = (k, v) => document.querySelectorAll(`[data-k="${k}"]`).forEach(el => (el.textContent = v));
+  const pct = x => (x >= 0 ? "+" : "−") + Math.round(Math.abs(x) * 100) + "%";
+  fetch("../data/latest.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    const by = Object.fromEntries(d.entities.map(e => [e.id, e]));
+    const EL = document.getElementById("ent-list");
+    if (EL) EL.innerHTML = d.boards.map(b => `<div class="cat${b.custom ? " mine" : ""}"><b>${b.custom ? "My field" : b.name}</b><span>${b.entity_ids.map(id => (by[id]?.name || id)).join(" · ")}</span></div>`).join("");
+    set("cur", d.window.cur); set("entities", d.entities.length); set("boards", d.boards.length); set("algo", d.algo?.version ?? "0.3");
+    const ch = (id, src) => by[id]?.derived?.change?.[src];
+    if (ch("browser-agent", "github") != null) set("ba-gh", pct(ch("browser-agent", "github")));
+    const hb = by["browser-agent"]?.derived?.convergence;
+    if (hb != null) { set("ba-h", hb.toFixed(2)); set("ba-f", (0.65 + 0.35 * hb).toFixed(2)); }
+    if (ch("mcp", "hn") != null) set("mcp-hn", pct(ch("mcp", "hn")));
+    const ev = by.crewai?.insight?.evidence_checked;
+    if (ev) set("crew-x", `${ev.filter(x => !x.relevant).length} of ${ev.length}`);
+  }).catch(() => {});
+  fetch("../data/sources.json", { cache: "no-cache" }).then(r => r.json()).then(S => {
+    const u = S.summary;
+    set("endpoints", u.endpoints); set("ok", u.ok); set("records", u.records.toLocaleString("en-US")); set("cats", u.categories); set("tested", u.tested_on);
+  }).catch(() => {});
+  fetch("../data/bob_trace.json", { cache: "no-cache" }).then(r => r.json()).then(T => { set("tr-s", T.duration_s); set("tr-c", T.tool_calls); }).catch(() => {});
+}
+
+function presenter() {
+  document.body.className = "presenter";
+  document.body.innerHTML = `<div class="pv">
+    <div class="top"><span>card <b id="pc">1</b> / ${cards.length}</span><span>total <b id="pt">0:00</b></span><span>this card <b id="pk">0:00</b> / <span id="pb"></span></span></div>
+    <h3 id="ph"></h3><div class="say" id="ps"></div><div class="next" id="pn"></div>
+    <div class="keys">← → here also drive the deck</div></div>`;
+  const titles = cards.map(c => c.dataset.title), budgets = cards.map(c => +c.dataset.budget);
+  let st = { i: 0, s: 0, t0: Date.now() }, since = Date.now(), last = -1;
+  const mmss = ms => { const x = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
+  const draw = () => {
+    const { i, s } = st;
+    if (i !== last) { since = Date.now(); last = i; }
+    document.getElementById("pc").textContent = i + 1;
+    document.getElementById("ph").innerHTML = `${titles[i]}<small>step ${s + 1} / ${steps(i)}</small>`;
+    document.getElementById("ps").innerHTML = md(NOTES[i][s]);
+    const nx = s < steps(i) - 1 ? `next: step ${s + 2} — ${NOTES[i][s + 1].split("\n")[0].slice(0, 90)}…` : i < cards.length - 1 ? `next card: ${titles[i + 1]}` : "last card — stay here for Q&A";
+    document.getElementById("pn").textContent = nx;
+    document.getElementById("pb").textContent = mmss(budgets[i] * 1000);
+  };
+  setInterval(() => {
+    document.getElementById("pt").textContent = mmss(Date.now() - st.t0);
+    const k = document.getElementById("pk"); const used = Date.now() - since;
+    k.textContent = mmss(used); k.classList.toggle("over", used > budgets[st.i] * 1000);
+  }, 500);
+  if (chan) { chan.onmessage = e => { if ("i" in (e.data || {})) { st = e.data; draw(); } }; chan.postMessage({ hello: 1 }); }
+  addEventListener("keydown", e => { if (["ArrowRight", "PageDown", " ", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); chan?.postMessage({ key: e.key }); } });
+  draw();
+}
+</script>
+</body>
+</html>

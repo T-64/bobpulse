@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobPulse — Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #ffffff; --text: #161616; --muted: #525252; --faint: #8d8d8d;
+    --line: #e0e0e0; --blue: #0f62fe;
+    --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+  .card { position: fixed; inset: 0; display: none; flex-direction: column; justify-content: center; padding: 6vh 8vw; }
+  .card.on { display: flex; }
+  .kicker { font-family: var(--mono); font-size: 1.1vw; color: var(--faint); letter-spacing: .02em; margin-bottom: 3vh; }
+  h1 { font-size: 7.5vw; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  h2 { font-size: 3.2vw; font-weight: 600; letter-spacing: -.01em; margin-bottom: 6vh; }
+
+  /* Card 1: the fence */
+  .fence { margin-top: 8vh; display: grid; grid-template-columns: max-content max-content 1fr; gap: 2.4vh 2.5vw; align-items: baseline; font-size: 2.6vw; }
+  .fence .who { color: var(--muted); }
+  .fence .arrow { color: var(--faint); font-family: var(--mono); }
+  .fence .what { color: var(--muted); }
+  .fence .us { color: var(--text); font-weight: 600; }
+  .fence .win { color: var(--blue); font-weight: 600; }
+
+  /* Card 2: the pipeline */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2vw; align-items: stretch; }
+  .step { border-top: 3px solid var(--line); padding-top: 2.2vh; }
+  .step.bob { border-top-color: var(--blue); }
+  .step .n { font-family: var(--mono); font-size: 1vw; color: var(--faint); }
+  .step .t { font-size: 1.9vw; font-weight: 600; margin: 1.2vh 0 .8vh; }
+  .step.bob .t { color: var(--blue); }
+  .step .d { font-family: var(--mono); font-size: 1.15vw; color: var(--muted); }
+  .slogan { margin-top: 10vh; font-size: 3.4vw; font-weight: 600; }
+  .slogan b { color: var(--blue); font-weight: 600; }
+
+  /* Card 3: contributions */
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0; flex: 1; max-height: 62vh; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5vh 2.5vw; }
+  .cell .label { font-family: var(--mono); font-size: 1vw; color: var(--faint); margin-bottom: 1.5vh; }
+  .cell .head { font-size: 2.2vw; font-weight: 600; margin-bottom: 1.4vh; }
+  .cell.bob .head { color: var(--blue); }
+  .cell .body { font-size: 1.35vw; color: var(--muted); line-height: 1.5; }
+  .cell .body b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .dots { position: fixed; bottom: 3vh; right: 4vw; display: flex; gap: 8px; }
+  .dots i { width: 8px; height: 8px; background: var(--line); }
+  .dots i.on { background: var(--text); }
+  .hint { position: fixed; bottom: 3vh; left: 4vw; font-family: var(--mono); font-size: .8vw; color: var(--faint); }
+</style>
+</head>
+<body>
+
+<section class="card on" aria-label="1">
+  <div class="kicker">IBM × TWT Bobathon · Agentic AI</div>
+  <h1>BobPulse</h1>
+  <div class="fence">
+    <span class="who">GitHub Trending</span><span class="arrow">→</span><span class="what">size</span>
+    <span class="who">HN · newsletters</span><span class="arrow">→</span><span class="what">noise</span>
+    <span class="us">BobPulse</span><span class="arrow">→</span><span class="win">self-acceleration + verified evidence</span>
+  </div>
+</section>
+
+<section class="card" aria-label="2">
+  <div class="kicker">How it works</div>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><div class="t">Entities</div><div class="d"><span data-k="entities">14</span> · <span data-k="boards">4</span> boards</div></div>
+    <div class="step"><div class="n">02</div><div class="t">4 official APIs</div><div class="d">8 days · arXiv GitHub PyPI HN</div></div>
+    <div class="step"><div class="n">03</div><div class="t">Formula</div><div class="d">self-baseline z · &lt;1 s</div></div>
+    <div class="step bob"><div class="n">04</div><div class="t">bob run</div><div class="d">verifier · ~1–2 min</div></div>
+    <div class="step"><div class="n">05</div><div class="t">Zero-calc UI</div><div class="d">reads one JSON</div></div>
+  </div>
+  <div class="slogan">Formula scores. <b>Bob verifies.</b></div>
+</section>
+
+<section class="card" aria-label="3">
+  <h2>Contributions</h2>
+  <div class="grid4">
+    <div class="cell"><div class="label">Creativity</div><div class="head">Added value</div>
+      <div class="body">Self-baseline acceleration · Substance vs. hype · Multi-source convergence</div></div>
+    <div class="cell"><div class="label">Scope</div><div class="head">One-command pipeline</div>
+      <div class="body"><b>4</b> scored APIs · <b data-k="ok">54</b> live endpoints · <b data-k="records">3,475</b> records · robots.txt audited</div></div>
+    <div class="cell bob"><div class="label">Use of IBM Bob</div><div class="head">Headless verifier</div>
+      <div class="body">Built with Bob · <code>bob run</code> verifies evidence · never touches scores · every verdict auditable</div></div>
+    <div class="cell"><div class="label">Your field</div><div class="head">Custom boards</div>
+      <div class="body">“My field” boards by config · import your own feeds</div></div>
+  </div>
+</section>
+
+<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<div class="hint">← → · F fullscreen</div>
+
+<script>
+  const cards = [...document.querySelectorAll(".card")];
+  const dots = [...document.querySelectorAll(".dots i")];
+  let i = 0;
+  const show = n => {
+    i = Math.max(0, Math.min(cards.length - 1, n));
+    cards.forEach((c, k) => c.classList.toggle("on", k === i));
+    dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  };
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key >= "1" && e.key <= "3") show(+e.key - 1);
+    else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  addEventListener("click", e => show(e.clientX > innerWidth / 3 ? i + 1 : i - 1));
+
+  // Live numbers, so the slides always match the dashboard
+  const set = (k, v) => document.querySelectorAll(`[data-k="${k}"]`).forEach(el => (el.textContent = v));
+  fetch("../data/latest.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    set("entities", d.entities.length); set("boards", d.boards.length);
+  }).catch(() => {});
+  fetch("../data/sources.json", { cache: "no-cache" }).then(r => r.json()).then(s => {
+    set("ok", s.summary.ok); set("records", s.summary.records.toLocaleString("en-US"));
+  }).catch(() => {});
+</script>
+</body>
+</html>

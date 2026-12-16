@@ -1,0 +1,1942 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-10T14:39:33+00:00",
+  "window": {
+    "days": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09"
+    ],
+    "cur": "2026-12-09",
+    "baseline": [
+      "2026-12-02",
+      "2026-12-08"
+    ]
+  },
+  "algo": {
+    "version": "0.3",
+    "baseline_days": 7,
+    "sigma_floor": 1.0,
+    "rising_z": 1.0,
+    "low_sample": 3,
+    "weights": {
+      "arxiv": 0.25,
+      "github": 0.3,
+      "pypi": 0.25,
+      "hn": 0.2
+    }
+  },
+  "sources": [
+    {
+      "id": "arxiv",
+      "name": "arXiv API",
+      "axis": "substance",
+      "access": "official API",
+      "unit": "papers",
+      "ok": true
+    },
+    {
+      "id": "github",
+      "name": "GitHub Search API",
+      "axis": "substance",
+      "access": "official API",
+      "unit": "new repos",
+      "ok": true
+    },
+    {
+      "id": "pypi",
+      "name": "PyPI Stats",
+      "axis": "substance",
+      "access": "official API",
+      "unit": "downloads",
+      "ok": true
+    },
+    {
+      "id": "hn",
+      "name": "Hacker News (Algolia)",
+      "axis": "hype",
+      "access": "official API",
+      "unit": "stories",
+      "ok": true
+    }
+  ],
+  "boards": [
+    {
+      "id": "protocols",
+      "name": "Protocols",
+      "custom": false,
+      "entity_ids": [
+        "mcp",
+        "a2a"
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & SDKs",
+      "custom": false,
+      "entity_ids": [
+        "langgraph",
+        "crewai",
+        "openai-agents",
+        "claude-agent",
+        "google-adk",
+        "smolagents",
+        "autogen",
+        "pydantic-ai"
+      ]
+    },
+    {
+      "id": "capabilities",
+      "name": "Capabilities",
+      "custom": false,
+      "entity_ids": [
+        "browser-agent",
+        "agent-memory"
+      ]
+    },
+    {
+      "id": "my-memory",
+      "name": "My field: Agent Memory",
+      "custom": true,
+      "seed": "I build long-term memory for LLM agents.",
+      "entity_ids": [
+        "agent-memory",
+        "mem0",
+        "graphiti"
+      ],
+      "feeds": [
+        {
+          "name": "mem0 releases",
+          "url": "https://github.com/mem0ai/mem0/releases.atom",
+          "status": "not_fetched"
+        },
+        {
+          "name": "graphiti releases",
+          "url": "https://github.com/getzep/graphiti/releases.atom",
+          "status": "not_fetched"
+        }
+      ]
+    }
+  ],
+  "brief": {
+    "text": "Browser/computer-use agents led today with the strongest GitHub spike (+52%, building state), driven by new MCP-based and Rust-native tools that let any agent control a desktop or browser. MCP maintained its buzz with a 40% HN uptick and three substantive posts including a \"Three Eras of MCP\" retrospective. CrewAI continued building momentum with new memory integrations and a fresh v1.15.51 release.",
+    "by": "IBM Bob",
+    "generated_at": "2026-12-10T15:01:10+00:00"
+  },
+  "entities": [
+    {
+      "id": "browser-agent",
+      "name": "Browser / computer-use agents",
+      "aliases": [
+        "\"computer use\"",
+        "\"browser agent\"",
+        "\"GUI agent\""
+      ],
+      "pypi": "browser-use",
+      "signals": {
+        "arxiv": {
+          "series": [
+            1,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cur": 1
+        },
+        "github": {
+          "series": [
+            39,
+            36,
+            35,
+            40,
+            41,
+            32,
+            53,
+            60
+          ],
+          "cur": 60
+        },
+        "pypi": {
+          "series": [
+            293820,
+            306814,
+            225813,
+            285218,
+            253551,
+            273187,
+            258080,
+            286626
+          ],
+          "cur": 286626
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [
+          {
+            "title": "DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks",
+            "url": "https://arxiv.org/abs/2612.14354v1",
+            "date": "2026-12-09"
+          }
+        ],
+        "github": [
+          {
+            "title": "mylesndavid/openuse",
+            "url": "https://github.com/mylesndavid/openuse",
+            "date": "2026-12-09",
+            "stars": 16
+          },
+          {
+            "title": "kaanarici/computah",
+            "url": "https://github.com/kaanarici/computah",
+            "date": "2026-12-09",
+            "stars": 2
+          },
+          {
+            "title": "Leekk11/lm-agent",
+            "url": "https://github.com/Leekk11/lm-agent",
+            "date": "2026-12-09",
+            "stars": 2
+          }
+        ],
+        "pypi": [
+          {
+            "title": "browser-use",
+            "url": "https://pypi.org/project/browser-use/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.29,
+          "github": 3.29,
+          "pypi": 0.62,
+          "hn": -0.14
+        },
+        "change": {
+          "arxiv": null,
+          "github": 0.522,
+          "pypi": 0.058,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 1.96,
+        "hype_z": null,
+        "convergence": 0.63,
+        "momentum": 77.4,
+        "rising": [
+          "github"
+        ],
+        "state": "building"
+      },
+      "insight": {
+        "verdict": "confirmed",
+        "summary": "On 2026-12-09, three new computer-use tools launched on GitHub — openuse (MCP-based cross-agent computer control), computah (Rust-native background accessibility driver), and lm-agent (multi-cursor computer use for LM Studio) — driving a 52% spike in browser/computer-use repos above baseline.",
+        "evidence_checked": [
+          {
+            "url": "https://arxiv.org/abs/2612.14354v1",
+            "relevant": true,
+            "note": "Benchmarks agents on computer-use tasks in 5 environments"
+          },
+          {
+            "url": "https://github.com/mylesndavid/openuse",
+            "relevant": true,
+            "note": "MCP server for computer use across any agent, Mac"
+          },
+          {
+            "url": "https://github.com/kaanarici/computah",
+            "relevant": true,
+            "note": "Native Rust computer-use driver, cross-platform, MCP"
+          },
+          {
+            "url": "https://github.com/Leekk11/lm-agent",
+            "relevant": true,
+            "note": "Local AI agent with multi-cursor computer use"
+          },
+          {
+            "url": "https://pypi.org/project/browser-use/",
+            "relevant": true,
+            "note": "Official browser-use 1.0.12, stealth browser for agents"
+          }
+        ],
+        "by": "IBM Bob",
+        "generated_at": "2026-12-10T15:01:10+00:00"
+      }
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "aliases": [
+        "langgraph"
+      ],
+      "pypi": "langgraph",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            334,
+            303,
+            300,
+            312,
+            235,
+            315,
+            296,
+            329
+          ],
+          "cur": 329
+        },
+        "pypi": {
+          "series": [
+            2583455,
+            2508595,
+            2419747,
+            1351155,
+            1315856,
+            2410628,
+            2588598,
+            2648074
+          ],
+          "cur": 2648074
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "CyberYozh/ai-security-roadmap",
+            "url": "https://github.com/CyberYozh/ai-security-roadmap",
+            "date": "2026-12-09",
+            "stars": 9
+          },
+          {
+            "title": "redigokaj/rag-langgraph-qdrant",
+            "url": "https://github.com/redigokaj/rag-langgraph-qdrant",
+            "date": "2026-12-09",
+            "stars": 2
+          },
+          {
+            "title": "farooqabdullah1shaik-cmd/Lanchain-End-to-End",
+            "url": "https://github.com/farooqabdullah1shaik-cmd/Lanchain-End-to-End",
+            "date": "2026-12-09",
+            "stars": 1
+          }
+        ],
+        "pypi": [
+          {
+            "title": "langgraph",
+            "url": "https://pypi.org/project/langgraph/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": -0.43,
+          "github": 1.03,
+          "pypi": 0.9,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": 0.099,
+          "pypi": 0.221,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 0.97,
+        "hype_z": null,
+        "convergence": 1.0,
+        "momentum": 72.4,
+        "rising": [
+          "github"
+        ],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "aliases": [
+        "crewai"
+      ],
+      "pypi": "crewai",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            34,
+            25,
+            32,
+            36,
+            26,
+            31,
+            43,
+            44
+          ],
+          "cur": 44
+        },
+        "pypi": {
+          "series": [
+            86991,
+            86873,
+            89318,
+            76154,
+            73432,
+            85158,
+            87210,
+            85105
+          ],
+          "cur": 85105
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "vigneswaran-svm/AI-Agents",
+            "url": "https://github.com/vigneswaran-svm/AI-Agents",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "vigneswaran-svm/crewai_tutorial",
+            "url": "https://github.com/vigneswaran-svm/crewai_tutorial",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "theastraway/crewai-mind",
+            "url": "https://github.com/theastraway/crewai-mind",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "crewai",
+            "url": "https://pypi.org/project/crewai/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.0,
+          "github": 2.04,
+          "pypi": 0.26,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": 0.357,
+          "pypi": 0.018,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 1.15,
+        "hype_z": null,
+        "convergence": 0.51,
+        "momentum": 64.1,
+        "rising": [
+          "github"
+        ],
+        "state": "building"
+      },
+      "insight": {
+        "verdict": "confirmed",
+        "summary": "On 2026-12-09, CrewAI GitHub activity rose 36% above baseline with new integrations such as crewai-mind (MIND long-term memory backend), while the crewai package hit v1.15.51 (released Dec 8, 2026) with daily dev builds indicating active release momentum.",
+        "evidence_checked": [
+          {
+            "url": "https://github.com/vigneswaran-svm/AI-Agents",
+            "relevant": false,
+            "note": "Empty repository, no content"
+          },
+          {
+            "url": "https://github.com/vigneswaran-svm/crewai_tutorial",
+            "relevant": false,
+            "note": "Single-commit stub with only a README title"
+          },
+          {
+            "url": "https://github.com/theastraway/crewai-mind",
+            "relevant": true,
+            "note": "Real CrewAI memory integration with MIND knowledge graph"
+          },
+          {
+            "url": "https://pypi.org/project/crewai/",
+            "relevant": true,
+            "note": "crewai 1.15.51 released Dec 8, active daily dev builds"
+          }
+        ],
+        "by": "IBM Bob",
+        "generated_at": "2026-12-10T15:01:10+00:00"
+      }
+    },
+    {
+      "id": "mcp",
+      "name": "Model Context Protocol",
+      "aliases": [
+        "\"model context protocol\"",
+        "MCP"
+      ],
+      "pypi": "mcp",
+      "signals": {
+        "arxiv": {
+          "series": [
+            6,
+            7,
+            3,
+            1,
+            2,
+            4,
+            2,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            2614,
+            2447,
+            2488,
+            2373,
+            2530,
+            2891,
+            2770,
+            2773
+          ],
+          "cur": 2773
+        },
+        "pypi": {
+          "series": [
+            15019052,
+            14959516,
+            15144073,
+            10819930,
+            10635426,
+            15701169,
+            15285269,
+            15423224
+          ],
+          "cur": 15423224
+        },
+        "hn": {
+          "series": [
+            14,
+            13,
+            8,
+            5,
+            7,
+            12,
+            16,
+            15
+          ],
+          "cur": 15
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "QuarkLocksmithDetect/AI-Engineering-Lab",
+            "url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+            "date": "2026-12-09",
+            "stars": 121
+          },
+          {
+            "title": "raingracklegive/AI-Engineering-Workshop",
+            "url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+            "date": "2026-12-09",
+            "stars": 116
+          },
+          {
+            "title": "SpaceZephyr/awesome-design-for-agents",
+            "url": "https://github.com/SpaceZephyr/awesome-design-for-agents",
+            "date": "2026-12-09",
+            "stars": 55
+          }
+        ],
+        "pypi": [
+          {
+            "title": "mcp",
+            "url": "https://pypi.org/project/mcp/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": [
+          {
+            "title": "Show HN: Entity MCP for AI agents – schema, UI, and RLS/FLS, not raw SQL",
+            "url": "https://news.ycombinator.com/item?id=50822726",
+            "date": "2026-12-09",
+            "points": 15
+          },
+          {
+            "title": "Show HN: A LinkedIn MCP server that puts 190 actions behind three tools",
+            "url": "https://news.ycombinator.com/item?id=50822345",
+            "date": "2026-12-09",
+            "points": 5
+          },
+          {
+            "title": "Three Eras of MCP",
+            "url": "https://news.ycombinator.com/item?id=50818197",
+            "date": "2026-12-09",
+            "points": 2
+          }
+        ]
+      },
+      "derived": {
+        "z": {
+          "arxiv": -1.73,
+          "github": 1.08,
+          "pypi": 0.73,
+          "hn": 1.14
+        },
+        "change": {
+          "arxiv": -1.0,
+          "github": 0.072,
+          "pypi": 0.107,
+          "hn": 0.4
+        },
+        "low_sample": {
+          "arxiv": false,
+          "github": false,
+          "pypi": false,
+          "hn": false
+        },
+        "substance_z": 0.03,
+        "hype_z": 1.14,
+        "convergence": 0.78,
+        "momentum": 53.1,
+        "rising": [
+          "github",
+          "hn"
+        ],
+        "state": "buzz"
+      },
+      "insight": {
+        "verdict": "confirmed",
+        "summary": "On 2026-12-09, MCP HN stories rose 40% above baseline with three substantive posts — an Entity MCP server, a LinkedIn MCP server, and a \"Three Eras of MCP\" retrospective — while two AI-engineering tutorial hubs with MCP topics and the official mcp 2.3.0 SDK confirmed continued ecosystem growth.",
+        "evidence_checked": [
+          {
+            "url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+            "relevant": true,
+            "note": "Tutorial hub with MCP topics, MCP examples section"
+          },
+          {
+            "url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+            "relevant": false,
+            "note": "Near-identical clone of AI-Engineering-Lab; looks auto-generated"
+          },
+          {
+            "url": "https://github.com/SpaceZephyr/awesome-design-for-agents",
+            "relevant": true,
+            "note": "Design tools repo with SpaceDesign MCP server integration"
+          },
+          {
+            "url": "https://pypi.org/project/mcp/",
+            "relevant": true,
+            "note": "Official MCP Python SDK 2.3.0, Model Context Protocol"
+          },
+          {
+            "url": "https://news.ycombinator.com/item?id=50822726",
+            "relevant": true,
+            "note": "Show HN: Entity MCP server for AI agents, schema and RLS"
+          },
+          {
+            "url": "https://news.ycombinator.com/item?id=50822345",
+            "relevant": true,
+            "note": "Show HN: LinkedIn MCP server, 190 actions in three tools"
+          },
+          {
+            "url": "https://news.ycombinator.com/item?id=50818197",
+            "relevant": true,
+            "note": "Article analyzing three historical eras of MCP adoption"
+          }
+        ],
+        "by": "IBM Bob",
+        "generated_at": "2026-12-10T15:01:10+00:00"
+      }
+    },
+    {
+      "id": "smolagents",
+      "name": "smolagents",
+      "aliases": [
+        "smolagents"
+      ],
+      "pypi": "smolagents",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            7,
+            1,
+            1,
+            3,
+            5,
+            0,
+            3,
+            3
+          ],
+          "cur": 3
+        },
+        "pypi": {
+          "series": [
+            29290,
+            30368,
+            25163,
+            16541,
+            17064,
+            28589,
+            27506,
+            29534
+          ],
+          "cur": 29534
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "malibu-integrations/smolagents-malibu",
+            "url": "https://github.com/malibu-integrations/smolagents-malibu",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "mubeenyasin72/mmy-atlas-agent",
+            "url": "https://github.com/mubeenyasin72/mmy-atlas-agent",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "lariza-amoros/ai-customer-service-agent-lma",
+            "url": "https://github.com/lariza-amoros/ai-customer-service-agent-lma",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "smolagents",
+            "url": "https://pypi.org/project/smolagents/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.0,
+          "github": 0.06,
+          "pypi": 0.86,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": 0.05,
+          "pypi": 0.185,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 0.46,
+        "hype_z": null,
+        "convergence": 0.35,
+        "momentum": 46.6,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "openai-agents",
+      "name": "OpenAI Agents SDK",
+      "aliases": [
+        "\"openai agents sdk\""
+      ],
+      "pypi": "openai-agents",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            8,
+            5,
+            4,
+            4,
+            5,
+            1,
+            5,
+            5
+          ],
+          "cur": 5
+        },
+        "pypi": {
+          "series": [
+            896294,
+            890016,
+            739387,
+            417670,
+            342532,
+            669932,
+            713411,
+            674310
+          ],
+          "cur": 674310
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "RaviRJoshi/cursor-agentsrj",
+            "url": "https://github.com/RaviRJoshi/cursor-agentsrj",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "theastraway/mind-openai-agents",
+            "url": "https://github.com/theastraway/mind-openai-agents",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "zemlemer/openai-agents-go",
+            "url": "https://github.com/zemlemer/openai-agents-go",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "openai-agents",
+            "url": "https://pypi.org/project/openai-agents/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.0,
+          "github": 0.22,
+          "pypi": 0.04,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": 0.094,
+          "pypi": 0.011,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 0.13,
+        "hype_z": null,
+        "convergence": 0.62,
+        "momentum": 46.3,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "google-adk",
+      "name": "Google ADK",
+      "aliases": [
+        "\"agent development kit\""
+      ],
+      "pypi": "google-adk",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            0,
+            2,
+            0,
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cur": 1
+        },
+        "pypi": {
+          "series": [
+            480178,
+            476799,
+            475094,
+            272677,
+            261170,
+            458088,
+            479772,
+            498385
+          ],
+          "cur": 498385
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "lindsayamiller/travel-concierge-agent",
+            "url": "https://github.com/lindsayamiller/travel-concierge-agent",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "google-adk",
+            "url": "https://pypi.org/project/google-adk/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.0,
+          "github": -0.14,
+          "pypi": 0.89,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": null,
+          "pypi": 0.201,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": true,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 0.89,
+        "hype_z": null,
+        "convergence": 0.0,
+        "momentum": 46.1,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "claude-agent",
+      "name": "Claude Code / Agent SDK",
+      "aliases": [
+        "\"claude code\"",
+        "\"claude agent sdk\""
+      ],
+      "pypi": "claude-agent-sdk",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            4,
+            0,
+            1,
+            0,
+            3,
+            6,
+            1
+          ],
+          "cur": 1
+        },
+        "github": {
+          "series": [
+            1672,
+            1529,
+            1527,
+            1227,
+            1406,
+            1617,
+            1600,
+            1540
+          ],
+          "cur": 1540
+        },
+        "pypi": {
+          "series": [
+            1754251,
+            1774367,
+            1624779,
+            1011814,
+            942331,
+            1544745,
+            1676072,
+            1711898
+          ],
+          "cur": 1711898
+        },
+        "hn": {
+          "series": [
+            7,
+            9,
+            4,
+            4,
+            8,
+            14,
+            16,
+            8
+          ],
+          "cur": 8
+        }
+      },
+      "evidence": {
+        "arxiv": [
+          {
+            "title": "The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS)",
+            "url": "https://arxiv.org/abs/2612.14107v1",
+            "date": "2026-12-09"
+          }
+        ],
+        "github": [
+          {
+            "title": "Jaksenc/icon-design",
+            "url": "https://github.com/Jaksenc/icon-design",
+            "date": "2026-12-09",
+            "stars": 151
+          },
+          {
+            "title": "SpaceZephyr/awesome-design-for-agents",
+            "url": "https://github.com/SpaceZephyr/awesome-design-for-agents",
+            "date": "2026-12-09",
+            "stars": 55
+          },
+          {
+            "title": "daugf2527/maiyulao-cad",
+            "url": "https://github.com/daugf2527/maiyulao-cad",
+            "date": "2026-12-09",
+            "stars": 35
+          }
+        ],
+        "pypi": [
+          {
+            "title": "claude-agent-sdk",
+            "url": "https://pypi.org/project/claude-agent-sdk/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": [
+          {
+            "title": "Why It Took Four Months of Telemetry to Fix My Claude Code Setup",
+            "url": "https://news.ycombinator.com/item?id=50817759",
+            "date": "2026-12-09",
+            "points": 2
+          },
+          {
+            "title": "Show HN: Aipager – Drive Claude Code from Telegram, with Team Roles",
+            "url": "https://news.ycombinator.com/item?id=50816976",
+            "date": "2026-12-09",
+            "points": 2
+          },
+          {
+            "title": "Ask HN: Is there something better than Claude Code?",
+            "url": "https://news.ycombinator.com/item?id=50820748",
+            "date": "2026-12-09",
+            "points": 1
+          }
+        ]
+      },
+      "derived": {
+        "z": {
+          "arxiv": -0.45,
+          "github": 0.21,
+          "pypi": 0.73,
+          "hn": -0.2
+        },
+        "change": {
+          "arxiv": -0.5,
+          "github": 0.019,
+          "pypi": 0.16,
+          "hn": -0.097
+        },
+        "low_sample": {
+          "arxiv": false,
+          "github": false,
+          "pypi": false,
+          "hn": false
+        },
+        "substance_z": 0.16,
+        "hype_z": -0.2,
+        "convergence": 0.38,
+        "momentum": 41.0,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "a2a",
+      "name": "Agent2Agent (A2A)",
+      "aliases": [
+        "\"agent2agent\"",
+        "\"A2A protocol\""
+      ],
+      "pypi": "a2a-sdk",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            0,
+            4,
+            6,
+            8,
+            1,
+            5,
+            2,
+            3
+          ],
+          "cur": 3
+        },
+        "pypi": {
+          "series": [
+            551570,
+            529800,
+            531393,
+            341801,
+            320272,
+            528355,
+            578683,
+            560451
+          ],
+          "cur": 560451
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "hakdogan/a2a-in-action",
+            "url": "https://github.com/hakdogan/a2a-in-action",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "copyleftdev/hoa-rs",
+            "url": "https://github.com/copyleftdev/hoa-rs",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "hakdogan/a2a-in-action",
+            "url": "https://github.com/hakdogan/a2a-in-action",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "a2a-sdk",
+            "url": "https://pypi.org/project/a2a-sdk/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.0,
+          "github": -0.27,
+          "pypi": 0.79,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": -0.192,
+          "pypi": 0.16,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 0.26,
+        "hype_z": null,
+        "convergence": 0.0,
+        "momentum": 35.9,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "pydantic-ai",
+      "name": "Pydantic AI",
+      "aliases": [
+        "\"pydantic ai\""
+      ],
+      "pypi": "pydantic-ai",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            8,
+            16,
+            11,
+            11,
+            8,
+            3,
+            6,
+            6
+          ],
+          "cur": 6
+        },
+        "pypi": {
+          "series": [
+            285074,
+            264909,
+            245502,
+            132167,
+            116931,
+            256972,
+            276408,
+            283872
+          ],
+          "cur": 283872
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "AncientPatata/pydantic-ai-armonik",
+            "url": "https://github.com/AncientPatata/pydantic-ai-armonik",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "Paymos-labs/pydantic-ai-paymos",
+            "url": "https://github.com/Paymos-labs/pydantic-ai-paymos",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "malibu-integrations/pydantic-ai-malibu",
+            "url": "https://github.com/malibu-integrations/pydantic-ai-malibu",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "pydantic-ai",
+            "url": "https://pypi.org/project/pydantic-ai/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.0,
+          "github": -0.78,
+          "pypi": 0.9,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": -0.333,
+          "pypi": 0.259,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 0.06,
+        "hype_z": null,
+        "convergence": 0.0,
+        "momentum": 32.2,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "graphiti",
+      "name": "Graphiti / Zep",
+      "aliases": [
+        "graphiti"
+      ],
+      "pypi": "graphiti-core",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            1,
+            0,
+            1
+          ],
+          "cur": 1
+        },
+        "pypi": {
+          "series": [
+            40326,
+            37309,
+            39766,
+            25701,
+            24784,
+            38130,
+            36970,
+            34558
+          ],
+          "cur": 34558
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "ghgf566/graphiti-mcp-skill",
+            "url": "https://github.com/ghgf566/graphiti-mcp-skill",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "graphiti-core",
+            "url": "https://pypi.org/project/graphiti-core/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": 0.0,
+          "github": -0.14,
+          "pypi": -0.03,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": null,
+          "pypi": -0.004,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": true,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": -0.03,
+        "hype_z": null,
+        "convergence": 0.0,
+        "momentum": 32.0,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "mem0",
+      "name": "Mem0",
+      "aliases": [
+        "mem0"
+      ],
+      "pypi": "mem0ai",
+      "signals": {
+        "arxiv": {
+          "series": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            8,
+            5,
+            5,
+            5,
+            5,
+            7,
+            6,
+            5
+          ],
+          "cur": 5
+        },
+        "pypi": {
+          "series": [
+            89652,
+            89939,
+            88848,
+            47472,
+            49283,
+            85307,
+            85828,
+            90329
+          ],
+          "cur": 90329
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "fghxu/mem0-companion",
+            "url": "https://github.com/fghxu/mem0-companion",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "pmok29/agent-memory",
+            "url": "https://github.com/pmok29/agent-memory",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "Git-cjc/deepsearch-agent-studio",
+            "url": "https://github.com/Git-cjc/deepsearch-agent-studio",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "mem0ai",
+            "url": "https://pypi.org/project/mem0ai/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": -0.43,
+          "github": -0.76,
+          "pypi": 0.76,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": -0.146,
+          "pypi": 0.179,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": 0.0,
+        "hype_z": null,
+        "convergence": 0.0,
+        "momentum": 31.4,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "autogen",
+      "name": "AutoGen",
+      "aliases": [
+        "autogen"
+      ],
+      "pypi": "autogen-agentchat",
+      "signals": {
+        "arxiv": {
+          "series": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        },
+        "github": {
+          "series": [
+            10,
+            12,
+            11,
+            12,
+            10,
+            9,
+            10,
+            10
+          ],
+          "cur": 10
+        },
+        "pypi": {
+          "series": [
+            13759,
+            15970,
+            25967,
+            25748,
+            17507,
+            17779,
+            15052,
+            15480
+          ],
+          "cur": 15480
+        },
+        "hn": {
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [],
+        "github": [
+          {
+            "title": "Finnerrr/AutoGenome",
+            "url": "https://github.com/Finnerrr/AutoGenome",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "malibu-integrations/autogen-malibu",
+            "url": "https://github.com/malibu-integrations/autogen-malibu",
+            "date": "2026-12-09",
+            "stars": 0
+          },
+          {
+            "title": "Uuganaaa12/lab13-autogen",
+            "url": "https://github.com/Uuganaaa12/lab13-autogen",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [
+          {
+            "title": "autogen-agentchat",
+            "url": "https://pypi.org/project/autogen-agentchat/",
+            "date": "2026-12-09"
+          }
+        ],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": -0.14,
+          "github": -0.54,
+          "pypi": -0.72,
+          "hn": 0.0
+        },
+        "change": {
+          "arxiv": null,
+          "github": -0.054,
+          "pypi": -0.178,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": false,
+          "hn": true
+        },
+        "substance_z": -0.63,
+        "hype_z": null,
+        "convergence": 0.0,
+        "momentum": 22.7,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    },
+    {
+      "id": "agent-memory",
+      "name": "Agent memory",
+      "aliases": [
+        "\"agent memory\""
+      ],
+      "pypi": null,
+      "signals": {
+        "arxiv": {
+          "series": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            2,
+            2,
+            1
+          ],
+          "cur": 1
+        },
+        "github": {
+          "series": [
+            41,
+            41,
+            43,
+            28,
+            43,
+            28,
+            39,
+            32
+          ],
+          "cur": 32
+        },
+        "pypi": null,
+        "hn": {
+          "series": [
+            1,
+            1,
+            2,
+            0,
+            2,
+            1,
+            1,
+            0
+          ],
+          "cur": 0
+        }
+      },
+      "evidence": {
+        "arxiv": [
+          {
+            "title": "OPSDM: On-policy self-distillation for personalized agent memory via dual-perspective supervision",
+            "url": "https://arxiv.org/abs/2612.14993v1",
+            "date": "2026-12-09"
+          }
+        ],
+        "github": [
+          {
+            "title": "yonetomo113/memory-doctor",
+            "url": "https://github.com/yonetomo113/memory-doctor",
+            "date": "2026-12-09",
+            "stars": 2
+          },
+          {
+            "title": "Govind-Singh999/agent-memory-vault",
+            "url": "https://github.com/Govind-Singh999/agent-memory-vault",
+            "date": "2026-12-09",
+            "stars": 1
+          },
+          {
+            "title": "pmok29/agent-memory",
+            "url": "https://github.com/pmok29/agent-memory",
+            "date": "2026-12-09",
+            "stars": 0
+          }
+        ],
+        "pypi": [],
+        "hn": []
+      },
+      "derived": {
+        "z": {
+          "arxiv": -0.28,
+          "github": -0.9,
+          "pypi": null,
+          "hn": -1.14
+        },
+        "change": {
+          "arxiv": null,
+          "github": -0.148,
+          "pypi": null,
+          "hn": null
+        },
+        "low_sample": {
+          "arxiv": true,
+          "github": false,
+          "pypi": null,
+          "hn": true
+        },
+        "substance_z": -0.9,
+        "hype_z": null,
+        "convergence": 0.0,
+        "momentum": 18.8,
+        "rising": [],
+        "state": "steady"
+      },
+      "insight": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BobPulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header><b>BobPulse</b><span id="upd"></span></header>
+  <p class="error" id="error" hidden></p>
+  <section class="brief" id="brief" hidden><div><span class="bob" id="brief-by"></span></div><p id="brief-text"></p></section>
+  <section class="top" id="top" hidden>
+    <div class="lead" id="lead"></div>
+    <div class="mults" id="mults"></div>
+  </section>
+  <section class="today" id="today" hidden aria-labelledby="today-h"></section>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="board"></div>
+  <footer id="foot"></footer>
+</div>
+<dialog id="panel" popover="manual" aria-labelledby="p-name">
+  <button class="close" type="button" id="p-close" popovertarget="panel" popovertargetaction="hide">×</button>
+  <div id="p-body"></div>
+</dialog>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
