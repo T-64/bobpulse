@@ -16,8 +16,6 @@ BobPulse was built in about four hours by three students at the IBM × TWT Bobat
 - **Bob's job.** The score comes from a formula. IBM Bob only opens the evidence, says whether it is real and writes the brief.
 - **Pitch.** One HTML page with the live dashboard and a replay of Bob's run, instead of slides.
 
-The full story: [zhaoqingtan.de/blog/bobathon](https://zhaoqingtan.de/blog/bobathon/).
-
 ## How it works
 
 ```
