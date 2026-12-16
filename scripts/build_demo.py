@@ -13,6 +13,7 @@ Layout of dist/demo/:
 Google Fonts links are dropped (the pages fall back to system fonts), so the demo makes no third-party requests.
 """
 import re
+import hashlib
 import shutil
 import sys
 from pathlib import Path
@@ -55,6 +56,16 @@ def main() -> None:
     app = app.replace('<script src="app.js"></script>', '<script src="app.js"></script>\n<script src="tour.js"></script>', 1)
     assert 'data-store="session"' in app and "tour.js" in app and "demo.css" in app, "web/index.html changed shape; update build_demo.py"
     (OUT / "index.html").write_text(app)
+
+    # JS and CSS get a 4-hour browser cache on the demo host; HTML does not. Version each reference
+    # by content so a redeploy reaches visitors at once.
+    assets = {n: hashlib.sha256((OUT / "web" / n).read_bytes()).hexdigest()[:8]
+              for n in ["style.css", "app.js", "copy.js", "demo.css", "tour.js"]}
+    for page in [OUT / "index.html", *(OUT / "web").glob("*.html")]:
+        html = page.read_text()
+        for n, v in assets.items():
+            html = html.replace(f'href="{n}"', f'href="{n}?v={v}"').replace(f'src="{n}"', f'src="{n}?v={v}"')
+        page.write_text(html)
 
     leftovers = [p for p in OUT.rglob("*.html") if "fonts.googleapis" in p.read_text()]
     assert not leftovers, f"third-party font links left in {leftovers}"
