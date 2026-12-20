@@ -46,6 +46,9 @@
 .demo-coach-note .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #26241f; }
 .demo-coach-note b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; margin-bottom: 2px; }
 .demo-coach-note span:last-of-type { color: #5b574e; }
+.demo-coach-note .demo-coach-next { display: flex; align-items: center; justify-content: flex-end; width: calc(100% + 28px); min-height: 44px; margin: 4px -14px -12px; padding: 0 14px;
+  border: 0; border-top: 1px solid #e8e3d8; border-radius: 0 0 14px 14px; background: none; color: #26241f; font: 600 13.5px/1 -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; cursor: pointer; }
+.demo-coach-note .demo-coach-next:hover { background: #f1ede4; }
 .demo-coach-caret { position: absolute; width: 12px; height: 12px; background: #fbf9f4; transform: rotate(45deg); border-radius: 2px; }
 @keyframes demo-coach-fade { from { opacity: 0; } }
 @keyframes demo-coach-in { from { opacity: 0; transform: translateY(var(--from, 6px)) scale(.98); } }
@@ -56,7 +59,7 @@
   let current = null;
   const clearCoach = () => { current?.stop(); current = null; };
 
-  async function coach(find, title, text, tag, host) {
+  async function coach(find, title, text, tag, host, action) {
     clearCoach();
     await wait(150);
     let target = null;
@@ -74,6 +77,14 @@
     if (tag) note.querySelector(".tag").textContent = tag; else note.querySelector(".tag").remove();
     note.querySelector("b").textContent = title;
     note.querySelector("span").textContent = text;
+    // The note can carry one button (Next / Done); it must stay clickable and must not count as a click outside the panel.
+    note.dataset.keepPanel = "";
+    if (action) {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "demo-coach-next"; btn.textContent = action.label;
+      btn.addEventListener("click", () => { stop(); action.run(); });
+      note.style.pointerEvents = "auto"; note.append(btn);
+    }
     const caret = note.querySelector(".demo-coach-caret");
     // A popover sits in the top layer, so the ring has to live inside it to be seen. Inside the (scrolling)
     // panel it is positioned absolutely against the panel instead of the viewport.
@@ -104,11 +115,12 @@
       frame = requestAnimationFrame(place);
     };
     place();
+    const outside = ev => { if (!note.contains(ev.target)) stop(); };
     function stop() {
       cancelAnimationFrame(frame); ring.remove(); note.remove();
-      removeEventListener("pointerdown", stop, true); removeEventListener("keydown", stop, true);
+      removeEventListener("pointerdown", outside, true); removeEventListener("keydown", outside, true);
     }
-    setTimeout(() => { addEventListener("pointerdown", stop, true); addEventListener("keydown", stop, true); }, 50);
+    setTimeout(() => { addEventListener("pointerdown", outside, true); addEventListener("keydown", outside, true); }, 50);
     current = { stop };
   }
 
@@ -123,29 +135,29 @@
     panel().scrollTop = 0;
   };
 
-  async function run(step, tag) {
+  async function run(step, tag, action) {
     const note = NOTES[step]?.[lang];
     if (!note) return;
     clearCoach();
     if (step === "lead") {
       go({ scroll: "top" });
-      return coach(() => $("#lead"), note.title, note.text, tag);
+      return coach(() => $("#lead"), note.title, note.text, tag, null, action);
     }
     if (step === "verify") {
       await openPanel("browser-agent");
-      return coach(() => $("#p-body .ins"), note.title, note.text, tag, panel());
+      return coach(() => $("#p-body .ins"), note.title, note.text, tag, panel(), action);
     }
     if (step === "strike") {
       await openPanel("crewai");
-      return coach(() => $("#p-body li.bad"), note.title, note.text, tag, panel());
+      return coach(() => $("#p-body li.bad"), note.title, note.text, tag, panel(), action);
     }
     if (step === "buzz") {
       go({ tab: "protocols", scroll: "board" });
-      return coach(() => $('#board tr[data-id="mcp"]'), note.title, note.text, tag);
+      return coach(() => $('#board tr[data-id="mcp"]'), note.title, note.text, tag, null, action);
     }
     if (step === "today") {
       go({ scroll: "today" });
-      return coach(() => $("#today"), note.title, note.text, tag);
+      return coach(() => $("#today"), note.title, note.text, tag, null, action);
     }
   }
 
@@ -158,7 +170,7 @@
       flow: [["14 entities", "MCP, LangGraph, CrewAI…"], ["4 official APIs", "arXiv, GitHub, PyPI, HN · 8 days"],
         ["Score", "z against its own last 7 days"], ["IBM Bob", "opens every link, strikes noise"], ["This page", "reads one JSON, computes nothing"]],
       note: "Real data from 9 Dec 2026, frozen", run: "Bob’s run ↗", deck: "Pitch deck ↗", code: "Code ↗",
-      reset: "Reset", close: "Close", other: "中文",
+      reset: "Reset", close: "Close", other: "中文", next: "Next →", done: "Done",
     },
     zh: {
       tour: "导览", back: "← Zhaoqing Tan", try: "试试", orJust: "或者随便点点",
@@ -167,7 +179,7 @@
       flow: [["14 个实体", "MCP、LangGraph、CrewAI…"], ["4 个官方 API", "arXiv、GitHub、PyPI、HN · 8 天"],
         ["打分", "每个实体只和自己前 7 天比"], ["IBM Bob", "逐条打开链接，划掉噪声"], ["本页", "只读一个 JSON，不做计算"]],
       note: "2026-12-09 的真实数据，已冻结", run: "Bob 的运行记录 ↗", deck: "Pitch deck ↗", code: "代码 ↗",
-      reset: "重置", close: "关闭", other: "EN",
+      reset: "重置", close: "关闭", other: "EN", next: "下一步 →", done: "完成",
     },
   }[lang];
   const STEP_IDS = ["lead", "verify", "strike", "buzz", "today"];
@@ -191,14 +203,15 @@
   UI.steps.forEach((label, i) => {
     const b = h("button", null, label); b.type = "button";
     b.prepend(h("span", "demo-n", String(i + 1)));
-    b.addEventListener("click", () => {
-      ol.querySelectorAll("button").forEach(x => x.removeAttribute("aria-current"));
-      b.setAttribute("aria-current", "step");
-      pane.hidePopover();
-      run(STEP_IDS[i], `${i + 1} / ${STEP_IDS.length}`);
-    });
+    b.addEventListener("click", () => { pane.hidePopover(); start(i); });
     const li = h("li"); li.append(b); ol.append(li);
   });
+  // Run step i; its note offers the next step, and the last one just closes.
+  function start(i) {
+    ol.querySelectorAll("button").forEach((x, j) => j === i ? x.setAttribute("aria-current", "step") : x.removeAttribute("aria-current"));
+    const last = i === STEP_IDS.length - 1;
+    run(STEP_IDS[i], `${i + 1} / ${STEP_IDS.length}`, { label: last ? UI.done : UI.next, run: () => { if (!last) start(i + 1); } });
+  }
   const flow = h("ol", "demo-flow");
   for (const [name, sub] of UI.flow) { const li = h("li", null, name); li.append(h("small", null, sub)); flow.append(li); }
   const links = h("p", "demo-links");
