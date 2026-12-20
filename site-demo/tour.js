@@ -215,7 +215,7 @@
   const flow = h("ol", "demo-flow");
   for (const [name, sub] of UI.flow) { const li = h("li", null, name); li.append(h("small", null, sub)); flow.append(li); }
   const links = h("p", "demo-links");
-  links.append(link(UI.run, here("web/trace.html"), true), link(UI.deck, here("web/deck.html"), true), link(UI.code, "https://github.com/T-64/bobpulse", true));
+  links.append(link(UI.run, here("web/trace.html"), true), Object.assign(link(UI.deck, here("web/deck.html"), true), { className: "demo-wide" }), link(UI.code, "https://github.com/T-64/bobpulse", true));
   pane.append(top, h("p", "demo-label", UI.try), ol, h("p", "demo-hint", UI.orJust), h("p", "demo-label", UI.how), flow,
     h("p", "demo-hint", UI.note), links);
 
@@ -230,6 +230,9 @@
     new MutationObserver(label).observe(upd, { childList: true, characterData: true, subtree: true });
     label();
   }
+
+  // ?still renders the page without the Tour layer (used for the share image).
+  if (new URLSearchParams(location.search).has("still")) { fab.remove(); pane.remove(); return; }
 
   // First visit in this tab: open the panel once so the tour is easy to find.
   try {

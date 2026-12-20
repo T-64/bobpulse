@@ -46,6 +46,7 @@
 .demo-links a { min-block-size: 44px; display: inline-flex; align-items: center; }
 
 @media (max-width: 40rem) {
+  .demo-wide { display: none !important; } /* the pitch deck is a 16:9 projector deck */
   .demo-pane { inset: auto 0 0 0; width: 100%; max-height: 85dvh; border-width: 1px 0 0; padding-bottom: max(var(--sp-05), env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -52,6 +52,7 @@
   // ---------- formatting ----------
   const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
   const num = v => v == null ? COPY.none : compact.format(v);
+  const ONE = { papers: "paper", "new repos": "new repo", downloads: "download", stories: "story", articles: "article" };
   const sig = v => v == null ? COPY.none : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "σ";
   const pct = v => v == null ? COPY.none : (v >= 0 ? "+" : "−") + Math.abs(Math.round(v * 100)) + "%";
   const mom = v => v == null ? COPY.none : String(Math.round(v));
@@ -173,7 +174,7 @@
       if (g?.series?.length) {
         card.append(bigSpark(g.series, isUp(d, s.id)));
         const ft = el("div", "mf");
-        ft.append(el("span", "num", day(DATA.window?.days?.[0])), el("span", "num", `${num(g.cur)} ${s.unit}`));
+        ft.append(el("span", "num", day(DATA.window?.days?.[0])), el("span", "num", `${num(g.cur)} ${g.cur === 1 ? (ONE[s.unit] || s.unit) : s.unit}`));
         card.append(ft);
       } else {
         card.append(el("div", "mnone", COPY.none));
