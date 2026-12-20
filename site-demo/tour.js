@@ -170,7 +170,7 @@
       flow: [["14 entities", "MCP, LangGraph, CrewAI…"], ["4 official APIs", "arXiv, GitHub, PyPI, HN · 8 days"],
         ["Score", "z against its own last 7 days"], ["IBM Bob", "opens every link, strikes noise"], ["This page", "reads one JSON, computes nothing"]],
       note: "Real data from 9 Dec 2026, frozen", run: "Bob’s run ↗", deck: "Pitch deck ↗", code: "Code ↗",
-      reset: "Reset", close: "Close", other: "中文", next: "Next →", done: "Done",
+      reset: "Reset", close: "Close", other: "中文", next: "Next →", done: "Done", snapshot: "Bobathon snapshot · 9 Dec 2026",
     },
     zh: {
       tour: "导览", back: "← Zhaoqing Tan", try: "试试", orJust: "或者随便点点",
@@ -179,7 +179,7 @@
       flow: [["14 个实体", "MCP、LangGraph、CrewAI…"], ["4 个官方 API", "arXiv、GitHub、PyPI、HN · 8 天"],
         ["打分", "每个实体只和自己前 7 天比"], ["IBM Bob", "逐条打开链接，划掉噪声"], ["本页", "只读一个 JSON，不做计算"]],
       note: "2026-12-09 的真实数据，已冻结", run: "Bob 的运行记录 ↗", deck: "Pitch deck ↗", code: "代码 ↗",
-      reset: "重置", close: "关闭", other: "EN", next: "下一步 →", done: "完成",
+      reset: "重置", close: "关闭", other: "EN", next: "下一步 →", done: "完成", snapshot: "Bobathon 当天快照 · 2026-12-09",
     },
   }[lang];
   const STEP_IDS = ["lead", "verify", "strike", "buzz", "today"];
@@ -222,6 +222,14 @@
   const fab = h("button", "demo-fab", UI.tour); fab.type = "button"; fab.dataset.keepPanel = "";
   fab.setAttribute("popovertarget", "demo-pane");
   document.body.append(fab, pane);
+
+  // The header says "Updated <time>", which reads as stale on a frozen demo; name the snapshot instead.
+  const upd = document.getElementById("upd");
+  if (upd) {
+    const label = () => { if (upd.textContent !== UI.snapshot) upd.textContent = UI.snapshot; };
+    new MutationObserver(label).observe(upd, { childList: true, characterData: true, subtree: true });
+    label();
+  }
 
   // First visit in this tab: open the panel once so the tour is easy to find.
   try {
